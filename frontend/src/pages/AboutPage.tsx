@@ -1,0 +1,126 @@
+import { Mail, Phone, Award, Target, Eye, Shield } from "lucide-react";
+import { SeoHead } from "../components/seo/SeoHead";
+import { Breadcrumbs } from "../components/layout/Breadcrumbs";
+import { buildBreadcrumbJsonLd } from "../lib/seo";
+
+const MILESTONES = [
+  { date: "Foundation", title: "MAK Consultancy Services Established", desc: "Founded by ArunKumar Manimaran (B.Tech., MS (USA)) with a vision to build an end-to-end corporate technology partner." },
+  { date: "July 2026", title: "Software Services Division Launched", desc: "Officially launched custom web, mobile, and enterprise software engineering practice with hospitality & F&B client deliveries." },
+  { date: "Q3–Q4 2026", title: "AI, SaaS & Cloud Practice Expansion", desc: "Expanded across 5 integrated business divisions covering AI Automation, Proprietary SaaS, Cloud/DevOps, and IT Consulting." },
+];
+
+export function AboutPage() {
+  return (
+    <>
+      <SeoHead
+        title="About Us | MAK Consultancy Services"
+        description="Learn about MAK Consultancy Services, our mission, vision, core values, and leadership under Founder & Managing Director ArunKumar Manimaran."
+        path="/about"
+        jsonLd={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }])}
+      />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+        <Breadcrumbs items={[{ label: "About Us" }]} />
+
+        <div className="max-w-3xl">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#B8860B] dark:text-[#F5C542]">About MAK Consultancy Services</span>
+          <h1 className="mt-2 font-display text-4xl sm:text-5xl font-extrabold text-[#111827] dark:text-white">
+            An End-to-End Technology Solutions Partner
+          </h1>
+          <p className="mt-5 text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+            MAK Consultancy Services is positioned as a full-spectrum IT startup delivering enterprise
+            software engineering, AI business automation, proprietary SaaS products, managed cloud
+            operations, and strategic digital transformation consulting.
+          </p>
+        </div>
+
+        {/* Mission, Vision, Values */}
+        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 p-7 bg-white dark:bg-slate-900">
+            <Target className="h-7 w-7 text-[#D4A017]" />
+            <h2 className="mt-4 font-display text-xl font-bold">Our Mission</h2>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              To empower growing enterprises and startups with secure, scalable software, intelligent
+              automation, and resilient cloud infrastructure that generate measurable ROI.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 p-7 bg-white dark:bg-slate-900">
+            <Eye className="h-7 w-7 text-[#D4A017]" />
+            <h2 className="mt-4 font-display text-xl font-bold">Our Vision</h2>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              To be recognized as a premier, trusted technology consultancy and SaaS product studio
+              driving digital excellence across global industries.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 p-7 bg-white dark:bg-slate-900">
+            <Shield className="h-7 w-7 text-[#D4A017]" />
+            <h2 className="mt-4 font-display text-xl font-bold">Core Values</h2>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Engineering integrity, security-by-design, transparent execution, and long-term client
+              stewardship.
+            </p>
+          </div>
+        </div>
+
+        {/* Leadership */}
+        <section className="mt-16 rounded-3xl bg-[#111827] text-white p-8 sm:p-12">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#F5C542]">Leadership</span>
+          <div className="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+            <div className="lg:col-span-2">
+              <h2 className="font-display text-3xl font-extrabold">ArunKumar Manimaran</h2>
+              <p className="mt-1 text-sm font-semibold text-[#F5C542]">
+                B.Tech., MS (USA) &middot; Founder &amp; Managing Director
+              </p>
+              <p className="mt-4 text-slate-300 leading-relaxed">
+                Leading MAK Consultancy Services across technical strategy, client delivery governance,
+                and product innovation—bridging global engineering standards with practical business execution.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-6 text-sm">
+                <a href="tel:+919176371996" className="inline-flex items-center gap-2 hover:text-[#F5C542]">
+                  <Phone className="h-4 w-4 text-[#F5C542]" /> +91 9176371996
+                </a>
+                <a href="mailto:arunkumar@makconsultancyservices.com" className="inline-flex items-center gap-2 hover:text-[#F5C542]">
+                  <Mail className="h-4 w-4 text-[#F5C542]" /> arunkumar@makconsultancyservices.com
+                </a>
+              </div>
+            </div>
+            <div className="rounded-2xl border border-slate-700 bg-slate-900/80 p-6">
+              <Award className="h-8 w-8 text-[#F5C542]" />
+              <p className="mt-3 text-sm font-semibold">Executive Accountability</p>
+              <p className="mt-1 text-xs text-slate-400">
+                Direct founder oversight on architecture reviews, enterprise SLAs, and strategic client engagements.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Placeholder for makdocs1.docx */}
+        <section className="mt-12 rounded-2xl border border-dashed border-[#D4A017]/60 bg-[#FEFCE8]/40 dark:bg-slate-900/50 p-6">
+          <h2 className="font-display text-lg font-bold text-[#111827] dark:text-white">
+            Extended Company Profile &amp; Team Structure
+          </h2>
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+            [TO BE PROVIDED — Content from makdocs1.docx (extended company overview, history, achievements,
+            and organizational team structure) was not present in the workspace and can be populated directly
+            in src/data/fallbackData.ts.]
+          </p>
+        </section>
+
+        {/* Timeline */}
+        <section className="mt-16">
+          <h2 className="font-display text-2xl font-extrabold text-[#111827] dark:text-white mb-8">
+            Company Milestones
+          </h2>
+          <div className="space-y-6 border-l-2 border-[#D4A017]/50 pl-6">
+            {MILESTONES.map((m) => (
+              <div key={m.title}>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#B8860B] dark:text-[#F5C542]">{m.date}</span>
+                <h3 className="font-display text-lg font-bold text-[#111827] dark:text-white mt-0.5">{m.title}</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">{m.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}

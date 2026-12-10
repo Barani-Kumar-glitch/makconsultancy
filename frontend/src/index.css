@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --mak-bg: #ffffff;
+    --mak-surface: #f9fafb;
+    --mak-text: #111827;
+    --mak-muted: #4b5563;
+    --mak-gold-start: #b8860b;
+    --mak-gold-mid: #d4a017;
+    --mak-gold-end: #f5c542;
+  }
+
+  .dark {
+    --mak-bg: #0b0f19;
+    --mak-surface: #111827;
+    --mak-text: #f9fafb;
+    --mak-muted: #9ca3af;
+  }
+
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    color: var(--mak-text);
+    background-color: var(--mak-bg);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+.text-gold-metallic {
+  background: linear-gradient(135deg, #9a6e08 0%, #d4a017 42%, #f5c542 75%, #c59110 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gold-metallic {
+  background: linear-gradient(135deg, #b8860b 0%, #d4a017 48%, #f5c542 100%);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 160, 23, 0.22);
+}
+
+.dark .glass-card {
+  background: rgba(17, 24, 39, 0.75);
+  border-color: rgba(245, 197, 66, 0.2);
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+}

@@ -1,0 +1,18 @@
+# Node / React / Vite
+node_modules/
+dist/
+dist-ssr/
+.vite/
+playwright-report/
+test-results/
+
+# Environment
+.env
+.env.local
+.env.production
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
