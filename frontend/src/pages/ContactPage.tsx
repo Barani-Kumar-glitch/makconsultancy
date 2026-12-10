@@ -33,18 +33,18 @@ export function ContactPage() {
           buildLocalBusinessJsonLd(),
         ]}
       />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <Breadcrumbs items={[{ label: "Contact Us" }]} />
-        <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-[#111827] dark:text-white">
+        <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111827] dark:text-white">
           Let&apos;s Discuss Your Technology Roadmap
         </h1>
-        <p className="mt-4 max-w-3xl text-lg text-slate-600 dark:text-slate-300">
+        <p className="mt-4 max-w-3xl text-base sm:text-lg text-slate-600 dark:text-slate-300">
           Choose the channel that fits your need: general project enquiry, custom quotation, live product demo, or a 30/60-minute consultation.
         </p>
 
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-10">
+        <div className="mt-8 sm:mt-12 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10">
           {/* Primary Contact Card */}
-          <aside className="space-y-6">
+          <aside className="md:col-span-5 lg:col-span-4 space-y-6">
             <div className="rounded-3xl bg-[#111827] text-white p-7 shadow-xl">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#F5C542]">
                 <UserCheck className="h-4 w-4" /> Primary Contact
@@ -96,7 +96,7 @@ export function ContactPage() {
           </aside>
 
           {/* Interactive Forms Panel */}
-          <div className="lg:col-span-2 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm">
+          <div className="md:col-span-7 lg:col-span-8 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-8 shadow-sm">
             <div className="flex flex-wrap gap-2 mb-8 border-b border-slate-200 dark:border-slate-800 pb-4">
               {[
                 { key: "enquiry", label: "General Enquiry" },

@@ -39,7 +39,7 @@ function ScrollToTop() {
 
 export function AppRoutes() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111827] dark:bg-[#0B0F19] dark:text-slate-100">
+    <div className="min-h-screen flex flex-col overflow-x-clip bg-white text-[#111827] dark:bg-[#0B0F19] dark:text-slate-100">
       <Header />
       <main id="main-content" className="flex-1">
         <Routes>

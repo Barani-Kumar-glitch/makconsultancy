@@ -8,8 +8,8 @@ import { trackWhatsAppClick } from "../../lib/analytics";
 export function Footer() {
   return (
     <footer className="bg-[#111827] text-slate-300 border-t border-slate-800">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
           <div>
             <MakLogo darkText={false} />
             <p className="mt-4 text-sm text-slate-400 leading-relaxed">

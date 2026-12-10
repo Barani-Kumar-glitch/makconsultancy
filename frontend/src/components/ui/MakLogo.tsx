@@ -21,7 +21,7 @@ export function MakLogo({ compact = false, darkText = true }: MakLogoProps) {
         />
       </span>
       {!compact && (
-        <span className="hidden 2xl:flex flex-col leading-tight whitespace-nowrap">
+        <span className="hidden xl:flex flex-col leading-tight whitespace-nowrap">
           <span
             className={`font-display text-sm font-bold tracking-tight ${
               darkText ? "text-[#111827] dark:text-white" : "text-white"

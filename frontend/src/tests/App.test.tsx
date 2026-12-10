@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { AppRoutes } from "../App";
@@ -51,5 +51,27 @@ describe("MAK Consultancy Services Frontend Routes", () => {
     expect(
       screen.getByTitle("MAK Consultancy Services Office Location")
     ).toBeInTheDocument();
+  });
+
+  it("keeps primary nav to 7 links (Home..Industries + Contact Us) and puts others in Menu bar", () => {
+    renderRoute("/");
+    const primaryNav = screen.getByRole("navigation", { name: "Primary Navigation" });
+    const navLinks = within(primaryNav).getAllByRole("link").map((el) => el.textContent?.trim());
+    expect(navLinks).toEqual([
+      "Home",
+      "About Us",
+      "Services",
+      "Products",
+      "Solutions",
+      "Industries",
+      "Contact Us",
+    ]);
+
+    const menuButton = screen.getByRole("button", { name: /Toggle navigation menu/i });
+    fireEvent.click(menuButton);
+    expect(screen.getAllByRole("link", { name: /Technologies/i }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: /Portfolio/i }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: /Careers/i }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: /Partnerships/i }).length).toBeGreaterThan(0);
   });
 });

@@ -76,7 +76,7 @@ export function HomePage() {
       />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#FEFCE8]/40 to-white dark:from-[#0B0F19] dark:via-[#111827] dark:to-[#0B0F19] pt-16 pb-24 lg:pt-24 lg:pb-32">
+      <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#FEFCE8]/40 to-white dark:from-[#0B0F19] dark:via-[#111827] dark:to-[#0B0F19] pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-24 lg:pb-28">
         {/* Animated subtle gold glow orbs */}
         <motion.div
           animate={{ scale: [1, 1.12, 1], opacity: [0.35, 0.55, 0.35] }}
@@ -90,37 +90,37 @@ export function HomePage() {
         />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-8">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#D4A017]/40 bg-white/80 dark:bg-slate-900/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#B8860B] dark:text-[#F5C542]">
-                <Sparkles className="h-3.5 w-3.5" /> End-to-End Enterprise Technology Partner
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="md:col-span-7 lg:col-span-8">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#D4A017]/40 bg-white/80 dark:bg-slate-900/80 px-3.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-[#B8860B] dark:text-[#F5C542]">
+                <Sparkles className="h-3.5 w-3.5 shrink-0" /> End-to-End Enterprise Technology Partner
               </span>
-              <h1 className="mt-6 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#111827] dark:text-white leading-[1.08]">
+              <h1 className="mt-5 sm:mt-6 font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#111827] dark:text-white leading-[1.08]">
                 Engineering <span className="text-gold-metallic">Scalable Software</span>, AI Automation &amp; Cloud Platforms
               </h1>
-              <p className="mt-6 text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+              <p className="mt-4 sm:mt-6 text-base sm:text-lg lg:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
                 MAK Consultancy Services empowers ambitious businesses beyond basic websites—uniting
                 custom software, applied AI, proprietary SaaS, resilient cloud infrastructure, and
                 executive IT consulting under one accountable partner.
               </p>
-              <div className="mt-9 flex flex-wrap items-center gap-4">
+              <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
                 <Link
                   to="/contact#consultation"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gold-metallic px-7 py-4 text-sm font-bold text-[#111827] shadow-gold transition-transform hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold-metallic px-6 sm:px-7 py-3.5 sm:py-4 text-sm font-bold text-[#111827] shadow-gold transition-transform hover:-translate-y-0.5"
                 >
                   Book a Consultation <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/services"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-7 py-4 text-sm font-semibold text-[#111827] dark:text-white hover:border-[#D4A017] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-6 sm:px-7 py-3.5 sm:py-4 text-sm font-semibold text-[#111827] dark:text-white hover:border-[#D4A017] transition-colors"
                 >
                   Explore Services
                 </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-4">
-              <div className="rounded-3xl bg-white p-8 shadow-premium ring-1 ring-[#D4A017]/30 text-center">
+            <div className="md:col-span-5 lg:col-span-4">
+              <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-premium ring-1 ring-[#D4A017]/30 text-center">
                 <img
                   src={makLogoImg}
                   alt="MAK Consultancy Services"
@@ -146,9 +146,9 @@ export function HomePage() {
       </section>
 
       {/* Trust Bar */}
-      <section className="border-y border-slate-200/80 dark:border-slate-800 bg-[#F9FAFB] dark:bg-[#111827]/60 py-10">
+      <section className="border-y border-slate-200/80 dark:border-slate-800 bg-[#F9FAFB] dark:bg-[#111827]/60 py-8 sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 items-center">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 items-center">
             <div>
               <p className="font-display text-3xl font-extrabold text-gold-metallic">
                 <AnimatedCounter target={5} />
@@ -167,7 +167,7 @@ export function HomePage() {
               </p>
               <p className="text-xs font-medium uppercase tracking-wider text-slate-500 mt-1">Cloud Uptime Architecture</p>
             </div>
-            <div className="col-span-2 lg:col-span-1 flex flex-col gap-2">
+            <div className="col-span-2 md:col-span-1 flex flex-col gap-2">
               <span className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Trusted By</span>
               <div className="flex flex-wrap items-center gap-3">
                 <Link to="/case-studies/mslotus-resorts-inn" className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-bold text-[#111827] dark:text-white hover:border-[#D4A017]">
@@ -183,7 +183,7 @@ export function HomePage() {
       </section>
 
       {/* Five Business Divisions */}
-      <section className="py-20 lg:py-24">
+      <section className="py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-2xl">
@@ -228,7 +228,7 @@ export function HomePage() {
       </section>
 
       {/* Why MAK */}
-      <section className="bg-[#111827] text-white py-20 lg:py-24">
+      <section className="bg-[#111827] text-white py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-2xl">
@@ -258,7 +258,7 @@ export function HomePage() {
       </section>
 
       {/* Process Timeline */}
-      <section className="py-20 lg:py-24 bg-[#F9FAFB] dark:bg-[#0B0F19]">
+      <section className="py-14 sm:py-20 lg:py-24 bg-[#F9FAFB] dark:bg-[#0B0F19]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="text-center max-w-2xl mx-auto">
@@ -268,7 +268,7 @@ export function HomePage() {
               </h2>
             </div>
           </Reveal>
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+          <div className="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
             {PROCESS_STEPS.map((p, idx) => (
               <Reveal key={p.step} delay={idx * 0.05}>
                 <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 h-full">
@@ -283,7 +283,7 @@ export function HomePage() {
       </section>
 
       {/* Featured Case Studies */}
-      <section className="py-20 lg:py-24">
+      <section className="py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -296,9 +296,9 @@ export function HomePage() {
               View All Case Studies <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {caseStudies.map((cs) => (
-              <div key={cs.slug} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 shadow-sm hover:shadow-premium transition-shadow">
+              <div key={cs.slug} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm hover:shadow-premium transition-shadow">
                 <div className="flex items-center justify-between text-xs font-semibold text-[#B8860B] dark:text-[#F5C542]">
                   <span>{cs.industry_name}</span>
                   <span>{cs.launch_date}</span>
@@ -365,7 +365,7 @@ export function HomePage() {
       )}
 
       {/* Latest Blog Posts */}
-      <section className="py-20">
+      <section className="py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -376,7 +376,7 @@ export function HomePage() {
               All Articles <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {posts.map((post) => (
               <Link
                 key={post.slug}
@@ -400,8 +400,8 @@ export function HomePage() {
       </section>
 
       {/* Final CTA Band with Enquiry Form */}
-      <section className="py-20 bg-gradient-to-br from-[#111827] via-[#1F2937] to-[#111827] text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+      <section className="py-14 sm:py-20 bg-gradient-to-br from-[#111827] via-[#1F2937] to-[#111827] text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#F5C542]">
               <ShieldCheck className="h-4 w-4" /> Start Your Engagement
