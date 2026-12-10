@@ -38,4 +38,18 @@ describe("MAK Consultancy Services Frontend Routes", () => {
       screen.getByRole("heading", { name: /Pepper Cloude Restaurant/i })
     ).toBeInTheDocument();
   });
+
+  it("renders Contact page with updated email and Buildiyo location link", () => {
+    renderRoute("/contact");
+    expect(screen.getAllByText(/makconsultancyservice@gmail\.com/i).length).toBeGreaterThan(0);
+    const mapLinks = screen.getAllByRole("link", { name: /Buildiyo/i });
+    expect(mapLinks.length).toBeGreaterThan(0);
+    expect(mapLinks[0]).toHaveAttribute(
+      "href",
+      expect.stringContaining("https://www.google.com/maps/place/Buildiyo/")
+    );
+    expect(
+      screen.getByTitle("MAK Consultancy Services Office Location")
+    ).toBeInTheDocument();
+  });
 });

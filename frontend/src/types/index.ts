@@ -232,6 +232,7 @@ export interface SiteSettings {
   email: string;
   whatsapp_number: string;
   office_address: string;
+  google_maps_url?: string;
   google_maps_embed_url?: string;
   calendly_url?: string;
   social_links: Record<string, string>;

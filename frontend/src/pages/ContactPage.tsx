@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, MapPin, MessageCircle, Phone, UserCheck } from "lucide-react";
+import { ExternalLink, Mail, MapPin, MessageCircle, Phone, UserCheck } from "lucide-react";
 import { SeoHead } from "../components/seo/SeoHead";
 import { Breadcrumbs } from "../components/layout/Breadcrumbs";
 import { buildWhatsAppHref } from "../components/layout/FloatingWhatsApp";
@@ -9,6 +9,7 @@ import {
   EnquiryForm,
   QuoteRequestForm,
 } from "../components/forms/LeadForms";
+import { DEFAULT_SITE_SETTINGS } from "../data/fallbackData";
 import { trackWhatsAppClick } from "../lib/analytics";
 import { buildBreadcrumbJsonLd, buildLocalBusinessJsonLd } from "../lib/seo";
 
@@ -55,8 +56,8 @@ export function ContactPage() {
                 <a href="tel:+919176371996" className="flex items-center gap-3 hover:text-[#F5C542]">
                   <Phone className="h-4 w-4 text-[#F5C542]" /> +91 9176371996
                 </a>
-                <a href="mailto:arunkumar@makconsultancyservices.com" className="flex items-center gap-3 hover:text-[#F5C542] break-all">
-                  <Mail className="h-4 w-4 text-[#F5C542]" /> arunkumar@makconsultancyservices.com
+                <a href={`mailto:${DEFAULT_SITE_SETTINGS.email}`} className="flex items-center gap-3 hover:text-[#F5C542] break-all">
+                  <Mail className="h-4 w-4 text-[#F5C542]" /> {DEFAULT_SITE_SETTINGS.email}
                 </a>
                 <a
                   href={buildWhatsAppHref("Hello ArunKumar, I would like to discuss a software/IT consultation with MAK Consultancy Services.")}
@@ -74,12 +75,23 @@ export function ContactPage() {
               <h3 className="font-display font-bold flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-[#D4A017]" /> Office Location
               </h3>
-              <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
-                [TO BE PROVIDED — Registered Office Street Address, Tamil Nadu, India]
-              </p>
-              <div className="mt-4 h-44 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 flex items-center justify-center text-xs text-slate-400 text-center px-4">
-                Embedded Google Map placeholder — Configure Google Maps Embed URL in Site Settings
-              </div>
+              <a
+                href={DEFAULT_SITE_SETTINGS.google_maps_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-[#B8860B] dark:hover:text-[#F5C542] transition-colors"
+              >
+                <span>{DEFAULT_SITE_SETTINGS.office_address}</span>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+              </a>
+              <iframe
+                title="MAK Consultancy Services Office Location"
+                src={DEFAULT_SITE_SETTINGS.google_maps_embed_url}
+                className="mt-4 h-48 w-full rounded-xl border border-slate-200 dark:border-slate-700"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
           </aside>
 

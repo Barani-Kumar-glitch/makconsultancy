@@ -139,7 +139,7 @@ export function buildStaticLeadLinks(subject: string, payload: Record<string, un
     .filter(([k, v]) => k !== "website_hp" && v !== undefined && v !== null && String(v).trim() !== "")
     .map(([k, v]) => `${k.replace(/_/g, " ")}: ${String(v)}`)
     .join("\n");
-  const mailtoHref = `mailto:arunkumar@makconsultancyservices.com?subject=${encodeURIComponent(
+  const mailtoHref = `mailto:${DEFAULT_SITE_SETTINGS.email}?subject=${encodeURIComponent(
     `[MAK Website] ${subject}`
   )}&body=${encodeURIComponent(summary)}`;
   const whatsappHref = `https://wa.me/919176371996?text=${encodeURIComponent(

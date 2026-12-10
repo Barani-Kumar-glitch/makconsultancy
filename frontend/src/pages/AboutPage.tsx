@@ -2,6 +2,7 @@ import { Mail, Phone, Award, Target, Eye, Shield } from "lucide-react";
 import { SeoHead } from "../components/seo/SeoHead";
 import { Breadcrumbs } from "../components/layout/Breadcrumbs";
 import { buildBreadcrumbJsonLd } from "../lib/seo";
+import { DEFAULT_SITE_SETTINGS } from "../data/fallbackData";
 
 const MILESTONES = [
   { date: "Foundation", title: "MAK Consultancy Services Established", desc: "Founded by ArunKumar Manimaran (B.Tech., MS (USA)) with a vision to build an end-to-end corporate technology partner." },
@@ -78,8 +79,8 @@ export function AboutPage() {
                 <a href="tel:+919176371996" className="inline-flex items-center gap-2 hover:text-[#F5C542]">
                   <Phone className="h-4 w-4 text-[#F5C542]" /> +91 9176371996
                 </a>
-                <a href="mailto:arunkumar@makconsultancyservices.com" className="inline-flex items-center gap-2 hover:text-[#F5C542]">
-                  <Mail className="h-4 w-4 text-[#F5C542]" /> arunkumar@makconsultancyservices.com
+                <a href={`mailto:${DEFAULT_SITE_SETTINGS.email}`} className="inline-flex items-center gap-2 hover:text-[#F5C542]">
+                  <Mail className="h-4 w-4 text-[#F5C542]" /> {DEFAULT_SITE_SETTINGS.email}
                 </a>
               </div>
             </div>

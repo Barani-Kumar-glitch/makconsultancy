@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { MakLogo } from "../ui/MakLogo";
-import { FALLBACK_DIVISIONS } from "../../data/fallbackData";
+import { DEFAULT_SITE_SETTINGS, FALLBACK_DIVISIONS } from "../../data/fallbackData";
 import { buildWhatsAppHref } from "./FloatingWhatsApp";
 import { trackWhatsAppClick } from "../../lib/analytics";
 
@@ -20,13 +20,18 @@ export function Footer() {
               <a href="tel:+919176371996" className="flex items-center gap-2 hover:text-[#F5C542]">
                 <Phone className="h-4 w-4 text-[#D4A017]" /> +91 9176371996
               </a>
-              <a href="mailto:arunkumar@makconsultancyservices.com" className="flex items-center gap-2 hover:text-[#F5C542]">
-                <Mail className="h-4 w-4 text-[#D4A017]" /> arunkumar@makconsultancyservices.com
+              <a href={`mailto:${DEFAULT_SITE_SETTINGS.email}`} className="flex items-center gap-2 hover:text-[#F5C542]">
+                <Mail className="h-4 w-4 text-[#D4A017]" /> {DEFAULT_SITE_SETTINGS.email}
               </a>
-              <p className="flex items-start gap-2 text-slate-400">
+              <a
+                href={DEFAULT_SITE_SETTINGS.google_maps_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-2 text-slate-400 hover:text-[#F5C542]"
+              >
                 <MapPin className="h-4 w-4 text-[#D4A017] shrink-0 mt-0.5" />
-                <span>Tamil Nadu, India [Full street address to be provided]</span>
-              </p>
+                <span>{DEFAULT_SITE_SETTINGS.office_address}</span>
+              </a>
             </div>
           </div>
 

@@ -21,9 +21,12 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   founder_credentials: "B.Tech., MS (USA)",
   founder_title: "Founder & Managing Director",
   phone: "+91 9176371996",
-  email: "arunkumar@makconsultancyservices.com",
+  email: "makconsultancyservice@gmail.com",
   whatsapp_number: "919176371996",
-  office_address: "[TO BE PROVIDED — Registered Office Street Address, Chennai, Tamil Nadu, India]",
+  office_address: "Buildiyo, Chennai, Tamil Nadu, India",
+  google_maps_url:
+    "https://www.google.com/maps/place/Buildiyo/@12.9747068,80.2182941,17z/data=!3m1!4b1!4m6!3m5!1s0x3a525d22bae9f72d:0x5cf393fd954cd22a!8m2!3d12.9747016!4d80.220869!16s%2Fg%2F11whrfgtmh?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
+  google_maps_embed_url: "https://maps.google.com/maps?q=12.9747016,80.220869&z=17&output=embed",
   calendly_url: "https://calendly.com/mak-consultancy",
   social_links: {
     linkedin: "https://www.linkedin.com/company/mak-consultancy-services",

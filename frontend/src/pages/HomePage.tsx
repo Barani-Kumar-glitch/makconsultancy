@@ -22,6 +22,7 @@ import { SeoHead } from "../components/seo/SeoHead";
 import { AnimatedCounter, Reveal } from "../components/ui/MotionPrimitives";
 import { EnquiryForm } from "../components/forms/LeadForms";
 import {
+  DEFAULT_SITE_SETTINGS,
   FALLBACK_BLOG_POSTS,
   FALLBACK_CASE_STUDIES,
   FALLBACK_DIVISIONS,
@@ -415,7 +416,7 @@ export function HomePage() {
             <div className="mt-8 space-y-2 text-sm text-slate-300">
               <p><strong className="text-white">Direct Contact:</strong> ArunKumar Manimaran (Founder &amp; MD)</p>
               <p><strong className="text-white">Phone / WhatsApp:</strong> +91 9176371996</p>
-              <p><strong className="text-white">Email:</strong> arunkumar@makconsultancyservices.com</p>
+              <p><strong className="text-white">Email:</strong> {DEFAULT_SITE_SETTINGS.email}</p>
             </div>
           </div>
           <div className="rounded-2xl bg-white dark:bg-slate-900 p-6 sm:p-8 text-[#111827] dark:text-white shadow-2xl">

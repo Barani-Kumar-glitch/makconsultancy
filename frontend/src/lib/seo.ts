@@ -1,3 +1,5 @@
+import { DEFAULT_SITE_SETTINGS } from "../data/fallbackData";
+
 const SITE_URL = (import.meta.env.VITE_SITE_URL || "https://makconsultancyservices.com").replace(/\/$/, "");
 
 export function canonicalUrl(path: string): string {
@@ -19,7 +21,7 @@ export function buildOrganizationJsonLd() {
     contactPoint: {
       "@type": "ContactPoint",
       telephone: "+91-9176371996",
-      email: "arunkumar@makconsultancyservices.com",
+      email: DEFAULT_SITE_SETTINGS.email,
       contactType: "sales",
       areaServed: "Worldwide",
     },
@@ -33,9 +35,12 @@ export function buildLocalBusinessJsonLd() {
     name: "MAK Consultancy Services",
     url: SITE_URL,
     telephone: "+91 9176371996",
-    email: "arunkumar@makconsultancyservices.com",
+    email: DEFAULT_SITE_SETTINGS.email,
+    hasMap: DEFAULT_SITE_SETTINGS.google_maps_url,
     address: {
       "@type": "PostalAddress",
+      streetAddress: "Buildiyo",
+      addressLocality: "Chennai",
       addressRegion: "Tamil Nadu",
       addressCountry: "IN",
     },
