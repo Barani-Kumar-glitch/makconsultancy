@@ -167,10 +167,10 @@ export function MakAiChatBox() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open MAK AI Assistant"
-          className={`no-print fixed bottom-[5.5rem] right-3 sm:bottom-[6.5rem] sm:right-5 z-40 ${FLOATING_BUTTON_SIZE_CLASS} border border-[#D4A017]/60 bg-[#111827] text-[#F5C542] shadow-md shadow-slate-950/25 hover:border-[#F5C542] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017]`}
+          className={`no-print fixed z-40 mak-float-launcher ${FLOATING_BUTTON_SIZE_CLASS} border border-[#D4A017]/60 bg-[#111827] text-[#F5C542] shadow-md shadow-slate-950/25 hover:border-[#F5C542] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017]`}
         >
           <Sparkles className="h-3.5 w-3.5 shrink-0" />
-          <span>MAK AI</span>
+          <span className="mak-float-label">MAK AI</span>
         </button>
       )}
 
@@ -178,7 +178,7 @@ export function MakAiChatBox() {
         <section
           role="dialog"
           aria-label="MAK Consultancy AI Assistant"
-          className="no-print fixed inset-x-3 bottom-3 top-20 sm:inset-auto sm:bottom-6 sm:right-6 sm:w-[400px] md:w-[430px] sm:h-[580px] sm:max-h-[82vh] z-50 flex flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B0F19] shadow-2xl"
+          className="no-print fixed inset-x-3 bottom-3 top-16 sm:inset-auto sm:bottom-6 sm:right-6 sm:w-[400px] md:w-[430px] sm:h-[580px] sm:max-h-[82vh] z-50 flex flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B0F19] shadow-2xl"
         >
           {/* Chat Header */}
           <div className="flex items-center justify-between gap-2 bg-[#111827] px-4 py-3 text-white border-b border-slate-800 shrink-0">
