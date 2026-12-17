@@ -5,6 +5,7 @@ import { MotionConfig } from "framer-motion";
 import { Header } from "./components/layout/Header";
 import { Footer } from "./components/layout/Footer";
 import { FloatingWhatsApp } from "./components/layout/FloatingWhatsApp";
+import { MakAiChatBox } from "./components/chat/MakAiChatBox";
 import { HomePage } from "./pages/HomePage";
 import { AboutPage } from "./pages/AboutPage";
 import { ServicesHubPage } from "./pages/ServicesHubPage";
@@ -69,6 +70,7 @@ export function AppRoutes() {
         </Routes>
       </main>
       <Footer />
+      <MakAiChatBox />
       <FloatingWhatsApp />
     </div>
   );

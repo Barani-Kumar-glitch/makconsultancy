@@ -111,7 +111,7 @@ export function Header() {
   );
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `text-[13px] font-medium whitespace-nowrap transition-colors px-2 xl:px-2.5 py-1.5 rounded-md ${
+    `inline-flex items-center text-xs xl:text-[13px] font-medium whitespace-nowrap transition-colors px-1.5 xl:px-2.5 py-1.5 rounded-md ${
       isActive
         ? "text-[#B8860B] dark:text-[#F5C542] font-semibold bg-[#D4A017]/10"
         : "text-[#111827]/85 dark:text-slate-200 hover:text-[#B8860B] dark:hover:text-[#F5C542]"
@@ -127,12 +127,12 @@ export function Header() {
           : "bg-white/85 dark:bg-[#0B0F19]/85 backdrop-blur-sm border-b border-slate-200/40 dark:border-slate-800/40"
       }`}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex min-h-[68px] py-2.5 sm:py-3 items-center justify-between gap-2 sm:gap-3 lg:gap-4">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 xl:px-8">
+        <div className="flex min-h-[68px] py-2.5 sm:py-3 items-center justify-between gap-2 sm:gap-3 xl:gap-4">
           <MakLogo />
 
           {/* Primary Nav Bar: First 6 up to Industries + Contact Us */}
-          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
+          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1 xl:gap-1.5 shrink-0">
             <NavLink to="/" className={navLinkClass} end>
               Home
             </NavLink>
@@ -203,7 +203,7 @@ export function Header() {
 
             <Link
               to="/contact#consultation"
-              className="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-gold-metallic px-3.5 lg:px-4 py-2 lg:py-2.5 text-xs font-bold text-[#111827] shadow-gold transition-transform hover:-translate-y-0.5"
+              className="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-gold-metallic px-3 xl:px-4 py-2 xl:py-2.5 text-xs font-bold text-[#111827] shadow-gold transition-transform hover:-translate-y-0.5"
             >
               Book a Consultation
             </Link>
@@ -223,7 +223,7 @@ export function Header() {
               }`}
             >
               {menuOpen ? <X className="h-4 w-4 sm:h-5 sm:w-5" /> : <Menu className="h-4 w-4 sm:h-5 sm:w-5" />}
-              <span className="hidden sm:inline">Menu</span>
+              <span className="hidden sm:inline lg:hidden xl:inline">Menu</span>
             </button>
           </div>
         </div>

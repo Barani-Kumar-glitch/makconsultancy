@@ -74,4 +74,30 @@ describe("MAK Consultancy Services Frontend Routes", () => {
     expect(screen.getAllByRole("link", { name: /Careers/i }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: /Partnerships/i }).length).toBeGreaterThan(0);
   });
+
+  it("opens MAK AI chat box and answers questions on services, products, solutions, and work done", async () => {
+    renderRoute("/");
+    const launcher = screen.getByRole("button", { name: /Open MAK AI Assistant/i });
+    fireEvent.click(launcher);
+
+    const dialog = screen.getByRole("dialog", { name: /MAK Consultancy AI Assistant/i });
+    expect(dialog).toBeInTheDocument();
+
+    const input = within(dialog).getByLabelText(/Ask MAK Consultancy AI/i);
+    fireEvent.change(input, { target: { value: "Tell me everything done in MAK Consultancy" } });
+    fireEvent.submit(input.closest("form")!);
+
+    expect(await within(dialog).findByText(/MSlotus Resorts & Inn/i)).toBeInTheDocument();
+
+    const productsChip = within(dialog).getByRole("button", { name: "Products" });
+    fireEvent.click(productsChip);
+    expect(await within(dialog).findByText(/MAK PulseOps ERP/i)).toBeInTheDocument();
+  });
+
+  it("renders floating Contact Us button with mobile number beneath Chat with Us", () => {
+    renderRoute("/");
+    const contactBtn = screen.getByRole("link", { name: /Contact Us at \+91 9176371996/i });
+    expect(contactBtn).toHaveAttribute("href", "tel:+919176371996");
+    expect(contactBtn).toHaveTextContent("+91 9176371996");
+  });
 });

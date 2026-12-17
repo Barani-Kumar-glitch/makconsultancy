@@ -1,8 +1,63 @@
-import { defineConfig } from "vite";
+import type { IncomingMessage, ServerResponse } from "node:http";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { handleChatRequest } from "./server/chatHandler";
+
+function attachChatMiddleware(
+  middlewares: {
+    use: (
+      path: string,
+      fn: (req: IncomingMessage, res: ServerResponse, next: () => void) => void
+    ) => void;
+  },
+  rootDir: string
+) {
+  middlewares.use("/api/chat", (req, res, next) => {
+    if (req.method !== "POST") {
+      if (req.method === "OPTIONS") {
+        res.statusCode = 204;
+        res.end();
+        return;
+      }
+      next();
+      return;
+    }
+
+    let raw = "";
+    req.on("data", (chunk) => {
+      raw += chunk;
+      if (raw.length > 64 * 1024) req.destroy();
+    });
+    req.on("end", async () => {
+      try {
+        const parsed = JSON.parse(raw || "{}") as { messages?: unknown };
+        const result = await handleChatRequest(parsed.messages, rootDir);
+        res.statusCode = 200;
+        res.setHeader("Content-Type", "application/json");
+        res.end(JSON.stringify(result));
+      } catch {
+        res.statusCode = 400;
+        res.setHeader("Content-Type", "application/json");
+        res.end(JSON.stringify({ error: "Invalid chat request" }));
+      }
+    });
+  });
+}
+
+function makChatApiPlugin(): Plugin {
+  return {
+    name: "mak-chat-api",
+    configureServer(server) {
+      attachChatMiddleware(server.middlewares, server.config.root);
+    },
+    configurePreviewServer(server) {
+      attachChatMiddleware(server.middlewares, server.config.root);
+    },
+  };
+}
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), makChatApiPlugin()],
   ssr: {
     noExternal: ["react-helmet-async"],
   },
