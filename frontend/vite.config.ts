@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
@@ -57,6 +59,7 @@ function makChatApiPlugin(): Plugin {
 }
 
 export default defineConfig({
+  envDir: fs.existsSync(path.resolve(__dirname, ".env")) ? "." : "..",
   plugins: [react(), makChatApiPlugin()],
   ssr: {
     noExternal: ["react-helmet-async"],

@@ -10,6 +10,7 @@ const distDir = path.resolve(__dirname, "dist");
 const publicDir = path.resolve(__dirname, "public");
 const ssrEntry = pathToFileURL(path.resolve(__dirname, "dist-ssr/entry-server.js")).href;
 const SITE_URL = (process.env.VITE_SITE_URL || "https://makconsultancyservices.com").replace(/\/$/, "");
+const LAST_MOD = new Date().toISOString().slice(0, 10);
 
 const ROUTES = [
   "/",
@@ -17,11 +18,34 @@ const ROUTES = [
   "/services",
   "/services/software-development",
   "/services/software-development/web-applications",
+  "/services/software-development/mobile-apps",
+  "/services/software-development/enterprise-software",
+  "/services/software-development/api-development",
+  "/services/software-development/ui-ux-design",
+  "/services/software-development/qa-testing",
   "/services/ai-automation",
   "/services/ai-automation/ai-chatbots",
+  "/services/ai-automation/workflow-automation",
+  "/services/ai-automation/machine-learning",
+  "/services/ai-automation/computer-vision",
+  "/services/ai-automation/nlp-solutions",
+  "/services/ai-automation/rpa",
   "/services/saas-products",
+  "/services/saas-products/proprietary-saas",
+  "/services/saas-products/mvp-development",
+  "/services/saas-products/white-label-solutions",
+  "/services/saas-products/subscription-platforms",
   "/services/cloud-managed-it",
+  "/services/cloud-managed-it/cloud-migration",
+  "/services/cloud-managed-it/devops-cicd",
+  "/services/cloud-managed-it/managed-it-support",
+  "/services/cloud-managed-it/cybersecurity-monitoring",
+  "/services/cloud-managed-it/backup-disaster-recovery",
   "/services/it-consulting",
+  "/services/it-consulting/technology-audits",
+  "/services/it-consulting/digital-strategy",
+  "/services/it-consulting/erp-crm-implementation",
+  "/services/it-consulting/process-optimization",
   "/products",
   "/products/mak-pulseops-erp",
   "/products/mak-assistai",
@@ -34,8 +58,16 @@ const ROUTES = [
   "/industries",
   "/industries/hospitality-resorts",
   "/industries/food-beverage",
+  "/industries/healthcare",
+  "/industries/retail-ecommerce",
+  "/industries/education",
+  "/industries/manufacturing",
+  "/industries/real-estate",
+  "/industries/logistics",
   "/technologies",
   "/portfolio",
+  "/portfolio/mslotus-resorts-digital-platform",
+  "/portfolio/pepper-cloude-restaurant-platform",
   "/case-studies",
   "/case-studies/mslotus-resorts-inn",
   "/case-studies/pepper-cloude-restaurant",
@@ -46,6 +78,13 @@ const ROUTES = [
   "/blog/digital-transformation-roadmap-for-smes",
   "/blog/building-saas-product-from-mvp-to-scale",
   "/careers",
+  "/careers/full-stack-developer-django-react",
+  "/careers/ui-ux-designer",
+  "/careers/ai-ml-engineer",
+  "/careers/cloud-devops-engineer",
+  "/careers/business-development-executive",
+  "/careers/qa-engineer",
+  "/careers/open-application",
   "/partnerships",
   "/contact",
 ];
@@ -68,9 +107,10 @@ async function main() {
     fs.writeFileSync(filePath, outHtml, "utf-8");
   }
 
-  const sitemapUrls = ROUTES.map(
-    (route) => `  <url><loc>${SITE_URL}${route === "/" ? "" : route}</loc><priority>${route === "/" ? "1.0" : "0.8"}</priority></url>`
-  ).join("\n");
+  const sitemapUrls = ROUTES.map((route) => {
+    const priority = route === "/" ? "1.0" : route.split("/").length === 2 ? "0.85" : "0.75";
+    return `  <url><loc>${SITE_URL}${route === "/" ? "" : route}</loc><lastmod>${LAST_MOD}</lastmod><priority>${priority}</priority></url>`;
+  }).join("\n");
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls}\n</urlset>\n`;
   fs.writeFileSync(path.join(distDir, "sitemap.xml"), sitemapXml, "utf-8");
   fs.writeFileSync(path.join(publicDir, "sitemap.xml"), sitemapXml, "utf-8");

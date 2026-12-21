@@ -90,12 +90,35 @@ export function ProductDetailPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 p-8 flex flex-col items-center justify-center text-center">
-            <MonitorPlay className="h-12 w-12 text-[#D4A017] mb-3" />
-            <h3 className="font-display font-bold text-lg">Interactive Walkthrough &amp; Screenshots</h3>
-            <p className="mt-2 text-xs text-slate-500 max-w-sm">
-              [TO BE PROVIDED — Upload product screenshots or embed demo video URL via Django Admin Product settings]
-            </p>
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#F9FAFB] dark:bg-slate-900/70 p-7 flex flex-col justify-between">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-[#B8860B] dark:text-[#F5C542]">
+                Deployment &amp; Security Readiness
+              </span>
+              <h2 className="mt-2 font-display text-xl font-bold text-[#111827] dark:text-white">
+                Enterprise-Ready Architecture
+              </h2>
+              <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-[#D4A017] shrink-0 mt-0.5" />
+                  <span>Cloud SaaS, dedicated VPC, or customizable white-label deployment options.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-[#D4A017] shrink-0 mt-0.5" />
+                  <span>Role-based access control, OWASP security hardening, and encrypted backups.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-[#D4A017] shrink-0 mt-0.5" />
+                  <span>Versioned REST APIs and WhatsApp/CRM webhook integration support.</span>
+                </li>
+              </ul>
+            </div>
+            <a
+              href="#request-demo"
+              className="mt-6 inline-flex w-fit items-center gap-2 rounded-xl bg-[#111827] dark:bg-gold-metallic px-5 py-2.5 text-xs font-bold text-white dark:text-[#111827]"
+            >
+              <MonitorPlay className="h-4 w-4" /> Book a Live Walkthrough
+            </a>
           </div>
         </div>
 

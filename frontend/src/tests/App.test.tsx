@@ -100,4 +100,19 @@ describe("MAK Consultancy Services Frontend Routes", () => {
     expect(contactBtn).toHaveAttribute("href", "tel:+919176371996");
     expect(contactBtn).toHaveTextContent("+91 9176371996");
   });
+
+  it("renders GEO direct-answer FAQ headings and comparison tables on Home and Products", () => {
+    renderRoute("/");
+    expect(
+      screen.getByRole("heading", { name: /Frequently Asked Questions About MAK Consultancy Services/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /How Should You Engage MAK Consultancy Services\?/i })
+    ).toBeInTheDocument();
+
+    renderRoute("/products");
+    expect(
+      screen.getByRole("heading", { name: /Which MAK Software Product Fits Your Operations\?/i })
+    ).toBeInTheDocument();
+  });
 });

@@ -1,0 +1,69 @@
+# MAK Consultancy Services — Full Technical & Service Profile
+
+Official Domain: https://makconsultancyservices.com
+Founder & Managing Director: ArunKumar Manimaran (B.Tech., MS (USA))
+Email: makconsultancyservice@gmail.com
+Phone / WhatsApp: +91 9176371996
+Office Location: Buildiyo, Chennai, Tamil Nadu, India
+Google Maps: https://www.google.com/maps/place/Buildiyo/@12.9747068,80.2182941,17z/data=!3m1!4b1!4m6!3m5!1s0x3a525d22bae9f72d:0x5cf393fd954cd22a!8m2!3d12.9747016!4d80.220869!16s%2Fg%2F11whrfgtmh?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D
+
+## Delivery Methodology (6 Stages)
+1. Discover: Stakeholder workshops, workflow audits, and problem framing.
+2. Strategize: Architecture blueprint, tech stack selection, and milestone roadmap.
+3. Design: Interactive Figma prototypes, WCAG 2.1 AA UI systems, and schema modeling.
+4. Build: Agile full-stack engineering with automated tests and code reviews.
+5. Launch: Zero-downtime cloud deployment, SSL, SEO indexing, and telemetry.
+6. Support: 24/7 monitoring, encrypted backups, and SLA optimization.
+
+## 5 Business Divisions & 25 Specialized Services
+1. Software Development Services (/services/software-development)
+   - Custom Web Applications (/services/software-development/web-applications)
+   - Mobile App Development (/services/software-development/mobile-apps)
+   - Enterprise Software Engineering (/services/software-development/enterprise-software)
+   - API & Systems Integration (/services/software-development/api-development)
+   - UI/UX Design & Prototyping (/services/software-development/ui-ux-design)
+   - QA & Automated Testing (/services/software-development/qa-testing)
+2. Artificial Intelligence & Business Automation (/services/ai-automation)
+   - AI Chatbots & Virtual Assistants (/services/ai-automation/ai-chatbots)
+   - Workflow & Process Automation (/services/ai-automation/workflow-automation)
+   - Machine Learning Solutions (/services/ai-automation/machine-learning)
+   - Computer Vision Systems (/services/ai-automation/computer-vision)
+   - NLP & Document Intelligence (/services/ai-automation/nlp-solutions)
+   - Robotic Process Automation (RPA) (/services/ai-automation/rpa)
+3. SaaS & Proprietary Software Products (/services/saas-products)
+   - Proprietary SaaS Platforms (/services/saas-products/proprietary-saas)
+   - Product Roadmap & MVP Development (/services/saas-products/mvp-development)
+   - White-Label Software Solutions (/services/saas-products/white-label-solutions)
+   - Subscription & Billing Architecture (/services/saas-products/subscription-platforms)
+4. Cloud & Managed IT Services (/services/cloud-managed-it)
+   - Cloud Migration (AWS / Azure / GCP) (/services/cloud-managed-it/cloud-migration)
+   - DevOps & CI/CD Pipelines (/services/cloud-managed-it/devops-cicd)
+   - Managed IT Support & SRE (/services/cloud-managed-it/managed-it-support)
+   - Cybersecurity Monitoring & Hardening (/services/cloud-managed-it/cybersecurity-monitoring)
+   - Backup & Disaster Recovery (/services/cloud-managed-it/backup-disaster-recovery)
+5. IT Consulting & Digital Transformation (/services/it-consulting)
+   - Technology & Architecture Audits (/services/it-consulting/technology-audits)
+   - Digital Strategy & Roadmapping (/services/it-consulting/digital-strategy)
+   - ERP / CRM Implementation (/services/it-consulting/erp-crm-implementation)
+   - Process Optimization & Change Management (/services/it-consulting/process-optimization)
+
+## Proprietary Products
+- MAK PulseOps ERP (/products/mak-pulseops-erp): Multi-tenant operations, automated GST/subscription invoicing, stock & procurement alerts, REST webhooks. Tiers: Starter (up to 10 users), Growth (up to 50 users), Enterprise (unlimited seats / VPC / white-label).
+- MAK AssistAI Omnichannel (/products/mak-assistai): WhatsApp Business & web chat RAG assistant with citation guardrails and human handoff. Tiers: Starter (5,000 chats/mo), Growth (25,000 chats/mo + CRM webhooks), Enterprise (dedicated LLM routing / VPC).
+- MAK StayFlow Hospitality Suite (/products/mak-stayflow): Commission-free direct reservation portal, seasonal tariff manager, WhatsApp booking alerts, property SEO. Tiers: Boutique (up to 30 rooms), Resort Pro (unlimited rooms, dining & hall bookings).
+
+## Industries Served
+Hospitality & Resorts, Food & Beverage, Healthcare, Retail & E-commerce, Education, Manufacturing, Real Estate, Logistics.
+
+## Core Technology Stack
+Frontend: React, TypeScript, Tailwind CSS, Next.js
+Backend: Python, Django, Node.js, FastAPI
+Mobile: React Native, Flutter
+Databases: PostgreSQL, Redis
+Cloud & DevOps: AWS, Docker, Kubernetes, GitHub Actions
+AI/ML: PyTorch, LangChain, OpenAI / Gemini APIs
+Security: OWASP / Zero Trust, 2FA, CSP, encrypted daily backups
+
+## Published Case Studies
+- MSlotus Resorts & Inn (https://mslotusresorts.com/): 25-room hill resort in Kolli Hills, Tamil Nadu; responsive booking & room showcase platform launched July 2026.
+- Pepper Cloude Restaurant: Multi-cuisine dining showcase (South Indian, North Indian, Chinese) and group dining enquiry workflow launched August 2026.

@@ -29,7 +29,12 @@ import {
   FALLBACK_TESTIMONIALS,
 } from "../data/fallbackData";
 import { getBlogPosts, getCaseStudies, getDivisions, getTestimonials } from "../lib/api";
-import { buildLocalBusinessJsonLd, buildOrganizationJsonLd } from "../lib/seo";
+import {
+  buildFaqJsonLd,
+  buildLocalBusinessJsonLd,
+  buildOrganizationJsonLd,
+  buildWebSiteJsonLd,
+} from "../lib/seo";
 import type { BlogPost, CaseStudy, Division, Testimonial } from "../types";
 import makLogoImg from "../assets/mak-logo.png";
 
@@ -50,6 +55,53 @@ const PROCESS_STEPS = [
   { step: "06", title: "Support", desc: "24/7 monitoring, encrypted backups, and continuous optimization." },
 ];
 
+const HOME_FAQS = [
+  {
+    question: "What services does MAK Consultancy Services provide?",
+    answer:
+      "MAK Consultancy Services (makconsultancyservices.com) delivers end-to-end IT solutions across five divisions: Software Development, Artificial Intelligence & Business Automation, SaaS & Proprietary Products, Cloud & Managed IT, and IT Consulting. Every custom engagement includes full source code ownership upon milestone completion.",
+  },
+  {
+    question: "What proprietary software and AI products does MAK offer?",
+    answer:
+      "MAK offers three production platforms: MAK PulseOps ERP for multi-branch billing and inventory, MAK AssistAI Omnichannel for WhatsApp and web RAG chatbots, and MAK StayFlow Hospitality Suite for commission-free resort and hotel direct bookings.",
+  },
+  {
+    question: "How long does it take to build and launch a custom platform with MAK?",
+    answer:
+      "Architecture discovery typically takes 1 to 2 weeks, and initial production releases ship within 4 to 10 weeks depending on project scope. Engagements are available via Custom Quote, Fixed Sprint audits, Advisory roadmaps, or SLA-backed SRE retainers.",
+  },
+  {
+    question: "Who leads MAK Consultancy Services and where is the company located?",
+    answer:
+      "MAK Consultancy Services is led by Founder & Managing Director ArunKumar Manimaran (B.Tech., MS (USA)) out of Buildiyo in Chennai, Tamil Nadu, India, serving clients across India and worldwide. Reach the team directly at +91 9176371996 or makconsultancyservice@gmail.com.",
+  },
+];
+
+const ENGAGEMENT_COMPARISON = [
+  {
+    model: "Custom Software & AI Delivery",
+    bestFor: "Bespoke web/mobile apps, ERP modules, RAG chatbots & RPA",
+    timeline: "1–2 wks discovery; 4–10 wks initial release",
+    ownership: "100% client source code & IP ownership",
+    pricing: "Custom Quote",
+  },
+  {
+    model: "Proprietary SaaS & AI Suites",
+    bestFor: "Hospitality direct booking, ERP billing & WhatsApp AI",
+    timeline: "Rapid onboarding & white-label configuration",
+    ownership: "Managed SaaS, dedicated VPC, or white-label license",
+    pricing: "Starter / Growth / Enterprise tiers",
+  },
+  {
+    model: "Cloud, DevOps & IT Advisory",
+    bestFor: "Architecture audits, AWS/Azure/GCP migration & 24/7 SRE",
+    timeline: "Fixed-sprint audits or ongoing monthly SLA",
+    ownership: "Client-owned cloud accounts & encrypted backups",
+    pricing: "Fixed Sprint / Advisory / Retainer",
+  },
+];
+
 export function HomePage() {
   const [divisions, setDivisions] = useState<Division[]>(FALLBACK_DIVISIONS);
   const [caseStudies, setCaseStudies] = useState<CaseStudy[]>(FALLBACK_CASE_STUDIES);
@@ -65,14 +117,20 @@ export function HomePage() {
   }, []);
 
   const currentTestimonial = testimonials[slide % Math.max(1, testimonials.length)];
+  const homeFaqSchema = buildFaqJsonLd(HOME_FAQS);
 
   return (
     <>
       <SeoHead
         title="MAK Consultancy Services | End-to-End IT, AI & SaaS Solutions"
-        description="MAK Consultancy Services is a modern corporate IT startup delivering enterprise software, AI automation, SaaS platforms, cloud DevOps, and digital transformation."
+        description="MAK Consultancy Services (makconsultancyservices.com) is an end-to-end corporate IT partner delivering custom software, AI automation, SaaS platforms, cloud DevOps, and digital transformation."
         path="/"
-        jsonLd={[buildOrganizationJsonLd(), buildLocalBusinessJsonLd()]}
+        jsonLd={[
+          buildWebSiteJsonLd(),
+          buildOrganizationJsonLd(),
+          buildLocalBusinessJsonLd(),
+          ...(homeFaqSchema ? [homeFaqSchema] : []),
+        ]}
       />
 
       {/* Hero Section */}
@@ -282,6 +340,48 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Scannable Engagement Model Comparison (SEO & GEO) */}
+      <section className="py-14 sm:py-20 border-b border-slate-200/80 dark:border-slate-800">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#B8860B] dark:text-[#F5C542]">
+              Engagement Guide
+            </span>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-[#111827] dark:text-white">
+              How Should You Engage MAK Consultancy Services?
+            </h2>
+            <p className="mt-3 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Businesses work with MAK Consultancy Services through bespoke project engineering, ready-to-deploy SaaS products, or SLA-backed cloud and advisory retainers. Every track is led directly by Founder &amp; MD ArunKumar Manimaran with transparent milestones.
+            </p>
+          </div>
+
+          <div className="mt-8 overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+            <table className="w-full min-w-[680px] text-left text-sm">
+              <thead className="bg-[#F9FAFB] dark:bg-slate-950 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+                <tr>
+                  <th className="px-5 py-4">Engagement Track</th>
+                  <th className="px-5 py-4">Best For</th>
+                  <th className="px-5 py-4">Typical Timeline</th>
+                  <th className="px-5 py-4">Ownership &amp; Hosting</th>
+                  <th className="px-5 py-4">Pricing Model</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                {ENGAGEMENT_COMPARISON.map((row) => (
+                  <tr key={row.model} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                    <td className="px-5 py-4 font-display font-bold text-[#111827] dark:text-white">{row.model}</td>
+                    <td className="px-5 py-4 text-slate-600 dark:text-slate-300">{row.bestFor}</td>
+                    <td className="px-5 py-4 text-slate-600 dark:text-slate-300">{row.timeline}</td>
+                    <td className="px-5 py-4 text-slate-600 dark:text-slate-300">{row.ownership}</td>
+                    <td className="px-5 py-4 font-semibold text-[#B8860B] dark:text-[#F5C542]">{row.pricing}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       {/* Featured Case Studies */}
       <section className="py-14 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -394,6 +494,36 @@ export function HomePage() {
                   Read Article <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* GEO Direct-Answer FAQs */}
+      <section className="py-14 sm:py-20 bg-[#F9FAFB] dark:bg-[#111827]/60 border-t border-slate-200/80 dark:border-slate-800">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#B8860B] dark:text-[#F5C542]">
+              Quick Answers
+            </span>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-[#111827] dark:text-white">
+              Frequently Asked Questions About MAK Consultancy Services
+            </h2>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {HOME_FAQS.map((faq) => (
+              <article
+                key={faq.question}
+                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6"
+              >
+                <h3 className="font-display text-lg font-bold text-[#111827] dark:text-white">
+                  {faq.question}
+                </h3>
+                <p className="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  {faq.answer}
+                </p>
+              </article>
             ))}
           </div>
         </div>

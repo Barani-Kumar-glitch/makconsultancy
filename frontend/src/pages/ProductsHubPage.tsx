@@ -5,8 +5,21 @@ import { SeoHead } from "../components/seo/SeoHead";
 import { Breadcrumbs } from "../components/layout/Breadcrumbs";
 import { FALLBACK_DIVISIONS, FALLBACK_PRODUCTS } from "../data/fallbackData";
 import { getProducts } from "../lib/api";
-import { buildBreadcrumbJsonLd } from "../lib/seo";
+import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "../lib/seo";
 import type { Product } from "../types";
+
+const PRODUCT_FAQS = [
+  {
+    question: "Which MAK software product is best for multi-branch operations vs hospitality?",
+    answer:
+      "MAK PulseOps ERP is engineered for multi-branch billing, GST invoicing, and inventory control across enterprises, while MAK StayFlow Hospitality Suite is tailored for resorts and boutique hotels seeking commission-free direct bookings.",
+  },
+  {
+    question: "Can MAK AssistAI connect to WhatsApp Business and our existing CRM?",
+    answer:
+      "Yes. MAK AssistAI Omnichannel unifies WhatsApp Business and web chat with RAG citation guardrails, CRM webhook sync, and human sales or support desk handoff.",
+  },
+];
 
 export function ProductsHubPage() {
   const [products, setProducts] = useState<Product[]>(FALLBACK_PRODUCTS);
@@ -17,14 +30,18 @@ export function ProductsHubPage() {
   }, []);
 
   const filtered = selectedDiv === "all" ? products : products.filter((p) => p.division_slug === selectedDiv);
+  const productFaqSchema = buildFaqJsonLd(PRODUCT_FAQS);
 
   return (
     <>
       <SeoHead
         title="SaaS & Proprietary Software Products | MAK Consultancy Services"
-        description="Explore proprietary and white-label software products engineered by MAK Consultancy Services."
+        description="Explore proprietary and white-label software products engineered by MAK Consultancy Services: MAK PulseOps ERP, MAK AssistAI Omnichannel, and MAK StayFlow Hospitality Suite."
         path="/products"
-        jsonLd={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Products", path: "/products" }])}
+        jsonLd={[
+          buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Products", path: "/products" }]),
+          ...(productFaqSchema ? [productFaqSchema] : []),
+        ]}
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
         <Breadcrumbs items={[{ label: "Products" }]} />
@@ -86,6 +103,44 @@ export function ProductsHubPage() {
             </div>
           ))}
         </div>
+
+        {/* Scannable Product Comparison Table (SEO & GEO) */}
+        <section className="mt-16">
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111827] dark:text-white">
+            Which MAK Software Product Fits Your Operations?
+          </h2>
+          <p className="mt-2.5 max-w-3xl text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            Each MAK proprietary platform solves a specific operational bottleneck: PulseOps ERP streamlines multi-branch billing and stock, AssistAI automates WhatsApp and web customer support, and StayFlow drives commission-free hospitality bookings.
+          </p>
+          <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <thead className="bg-[#F9FAFB] dark:bg-slate-950 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+                <tr>
+                  <th className="px-5 py-3.5">Product</th>
+                  <th className="px-5 py-3.5">Practice Division</th>
+                  <th className="px-5 py-3.5">Primary Capabilities</th>
+                  <th className="px-5 py-3.5">Available Tiers</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                {FALLBACK_PRODUCTS.map((p) => (
+                  <tr key={p.slug}>
+                    <td className="px-5 py-4 font-display font-bold text-[#111827] dark:text-white">
+                      <Link to={`/products/${p.slug}`} className="hover:text-[#B8860B]">
+                        {p.name}
+                      </Link>
+                    </td>
+                    <td className="px-5 py-4 text-slate-600 dark:text-slate-300">{p.division_name}</td>
+                    <td className="px-5 py-4 text-slate-600 dark:text-slate-300">{p.key_features.slice(0, 2).join(" • ")}</td>
+                    <td className="px-5 py-4 font-semibold text-[#B8860B] dark:text-[#F5C542]">
+                      {p.pricing_tiers.map((t) => t.name).join(" / ")}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
     </>
   );

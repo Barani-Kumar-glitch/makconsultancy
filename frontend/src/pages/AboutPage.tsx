@@ -1,8 +1,9 @@
-import { Mail, Phone, Award, Target, Eye, Shield } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Mail, Phone, Award, Target, Eye, Shield, CheckCircle2 } from "lucide-react";
 import { SeoHead } from "../components/seo/SeoHead";
 import { Breadcrumbs } from "../components/layout/Breadcrumbs";
-import { buildBreadcrumbJsonLd } from "../lib/seo";
-import { DEFAULT_SITE_SETTINGS } from "../data/fallbackData";
+import { buildBreadcrumbJsonLd, buildOrganizationJsonLd } from "../lib/seo";
+import { DEFAULT_SITE_SETTINGS, FALLBACK_DIVISIONS } from "../data/fallbackData";
 
 const MILESTONES = [
   { date: "Foundation", title: "MAK Consultancy Services Established", desc: "Founded by ArunKumar Manimaran (B.Tech., MS (USA)) with a vision to build an end-to-end corporate technology partner." },
@@ -17,7 +18,10 @@ export function AboutPage() {
         title="About Us | MAK Consultancy Services"
         description="Learn about MAK Consultancy Services, our mission, vision, core values, and leadership under Founder & Managing Director ArunKumar Manimaran."
         path="/about"
-        jsonLd={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }])}
+        jsonLd={[
+          buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }]),
+          buildOrganizationJsonLd(),
+        ]}
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
         <Breadcrumbs items={[{ label: "About Us" }]} />
@@ -94,16 +98,29 @@ export function AboutPage() {
           </div>
         </section>
 
-        {/* Placeholder for makdocs1.docx */}
-        <section className="mt-12 rounded-2xl border border-dashed border-[#D4A017]/60 bg-[#FEFCE8]/40 dark:bg-slate-900/50 p-6">
-          <h2 className="font-display text-lg font-bold text-[#111827] dark:text-white">
-            Extended Company Profile &amp; Team Structure
+        {/* Practice Divisions & Delivery Governance */}
+        <section className="mt-12 rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#F9FAFB] dark:bg-slate-900/60 p-6 sm:p-8">
+          <h2 className="font-display text-2xl font-bold text-[#111827] dark:text-white">
+            What Does MAK Consultancy Services Deliver Across Its 5 Practice Divisions?
           </h2>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-            [TO BE PROVIDED — Content from makdocs1.docx (extended company overview, history, achievements,
-            and organizational team structure) was not present in the workspace and can be populated directly
-            in src/data/fallbackData.ts.]
+          <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+            MAK Consultancy Services operates 25 specialized capabilities across five integrated divisions, giving clients single-vendor accountability from initial architecture discovery through 24/7 production SRE support.
           </p>
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {FALLBACK_DIVISIONS.map((div) => (
+              <Link
+                key={div.slug}
+                to={`/services/${div.slug}`}
+                className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-[#D4A017] transition-colors"
+              >
+                <h3 className="font-display text-sm font-bold text-[#111827] dark:text-white">{div.name}</h3>
+                <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400">{div.short_description}</p>
+                <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#B8860B] dark:text-[#F5C542]">
+                  <CheckCircle2 className="h-3.5 w-3.5" /> {div.services.length} capabilities
+                </span>
+              </Link>
+            ))}
+          </div>
         </section>
 
         {/* Timeline */}

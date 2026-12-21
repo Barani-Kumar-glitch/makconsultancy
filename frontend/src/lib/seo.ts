@@ -7,16 +7,54 @@ export function canonicalUrl(path: string): string {
   return `${SITE_URL}${clean === "/" ? "" : clean}`;
 }
 
+export function buildWebSiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "MAK Consultancy Services",
+    alternateName: ["makconsultancyservices.com", "MAK Consultancy"],
+    url: `${SITE_URL}/`,
+    publisher: {
+      "@type": "Organization",
+      name: "MAK Consultancy Services",
+      url: SITE_URL,
+    },
+  };
+}
+
 export function buildOrganizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "MAK Consultancy Services",
+    alternateName: "makconsultancyservices.com",
     url: SITE_URL,
+    logo: canonicalUrl("/mak-logo.png"),
+    email: DEFAULT_SITE_SETTINGS.email,
+    sameAs: [
+      ...Object.values(DEFAULT_SITE_SETTINGS.social_links || {}).filter(Boolean),
+      ...(DEFAULT_SITE_SETTINGS.google_maps_url ? [DEFAULT_SITE_SETTINGS.google_maps_url] : []),
+    ],
     founder: {
       "@type": "Person",
       name: "ArunKumar Manimaran",
       jobTitle: "Founder & Managing Director",
+      description: "B.Tech., MS (USA) — Founder & Managing Director of MAK Consultancy Services.",
+    },
+    knowsAbout: [
+      "Custom Software Engineering",
+      "Artificial Intelligence & RAG Chatbots",
+      "Workflow & Process Automation",
+      "Multi-Tenant SaaS Platforms",
+      "Cloud Infrastructure & DevOps",
+      "IT Consulting & Digital Transformation",
+    ],
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Buildiyo",
+      addressLocality: "Chennai",
+      addressRegion: "Tamil Nadu",
+      addressCountry: "IN",
     },
     contactPoint: {
       "@type": "ContactPoint",
@@ -24,6 +62,7 @@ export function buildOrganizationJsonLd() {
       email: DEFAULT_SITE_SETTINGS.email,
       contactType: "sales",
       areaServed: "Worldwide",
+      availableLanguage: ["English", "Tamil"],
     },
   };
 }
@@ -34,9 +73,16 @@ export function buildLocalBusinessJsonLd() {
     "@type": "LocalBusiness",
     name: "MAK Consultancy Services",
     url: SITE_URL,
+    image: canonicalUrl("/mak-logo.png"),
     telephone: "+91 9176371996",
     email: DEFAULT_SITE_SETTINGS.email,
+    priceRange: "$$",
     hasMap: DEFAULT_SITE_SETTINGS.google_maps_url,
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 12.9747016,
+      longitude: 80.220869,
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: "Buildiyo",
@@ -44,6 +90,8 @@ export function buildLocalBusinessJsonLd() {
       addressRegion: "Tamil Nadu",
       addressCountry: "IN",
     },
+    areaServed: ["Chennai", "Tamil Nadu", "India", "Worldwide"],
+    sameAs: Object.values(DEFAULT_SITE_SETTINGS.social_links || {}).filter(Boolean),
   };
 }
 
@@ -67,9 +115,11 @@ export function buildServiceJsonLd(name: string, description: string, path: stri
     name,
     description,
     url: canonicalUrl(path),
+    areaServed: "Worldwide",
     provider: {
       "@type": "Organization",
       name: "MAK Consultancy Services",
+      url: SITE_URL,
     },
   };
 }
@@ -80,10 +130,21 @@ export function buildProductJsonLd(name: string, description: string, path: stri
     "@type": "Product",
     name,
     description,
+    image: canonicalUrl("/mak-logo.png"),
     url: canonicalUrl(path),
     brand: {
       "@type": "Brand",
       name: "MAK Consultancy Services",
+    },
+    offers: {
+      "@type": "Offer",
+      url: canonicalUrl(path),
+      priceCurrency: "INR",
+      availability: "https://schema.org/InStock",
+      seller: {
+        "@type": "Organization",
+        name: "MAK Consultancy Services",
+      },
     },
   };
 }
@@ -110,9 +171,18 @@ export function buildArticleJsonLd(title: string, description: string, author: s
     "@type": "Article",
     headline: title,
     description,
+    image: canonicalUrl("/mak-logo.png"),
     author: { "@type": "Person", name: author },
     datePublished: publishedAt,
+    dateModified: publishedAt,
     mainEntityOfPage: canonicalUrl(path),
-    publisher: { "@type": "Organization", name: "MAK Consultancy Services" },
+    publisher: {
+      "@type": "Organization",
+      name: "MAK Consultancy Services",
+      logo: {
+        "@type": "ImageObject",
+        url: canonicalUrl("/mak-logo.png"),
+      },
+    },
   };
 }

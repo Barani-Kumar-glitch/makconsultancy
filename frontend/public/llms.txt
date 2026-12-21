@@ -1,0 +1,30 @@
+# MAK Consultancy Services (makconsultancyservices.com)
+
+> MAK Consultancy Services is an end-to-end enterprise technology partner led by Founder & Managing Director ArunKumar Manimaran (B.Tech., MS (USA)), delivering custom software engineering, AI & business automation, proprietary SaaS products, cloud & managed IT, and digital transformation consulting.
+
+- Website: https://makconsultancyservices.com
+- Contact Email: makconsultancyservice@gmail.com
+- Phone / WhatsApp: +91 9176371996
+- Office Location: Buildiyo, Chennai, Tamil Nadu, India
+- Software Services Division Launched: July 2026
+
+## Core Divisions
+- [Software Development Services](https://makconsultancyservices.com/services/software-development): Custom web apps, mobile apps, enterprise ERP/inventory software, REST/GraphQL APIs, UI/UX design, and QA testing.
+- [Artificial Intelligence & Business Automation](https://makconsultancyservices.com/services/ai-automation): AI chatbots (WhatsApp & web RAG), workflow automation, machine learning, computer vision, NLP, and RPA.
+- [SaaS & Proprietary Software Products](https://makconsultancyservices.com/services/saas-products): Multi-tenant SaaS platforms, MVP engineering, white-label software, and subscription billing systems.
+- [Cloud & Managed IT Services](https://makconsultancyservices.com/services/cloud-managed-it): AWS/Azure/GCP migrations, CI/CD DevOps, 24/7 SRE support, cybersecurity hardening, and backup/disaster recovery.
+- [IT Consulting & Digital Transformation](https://makconsultancyservices.com/services/it-consulting): Architecture audits, digital roadmapping, ERP/CRM implementation, and process optimization.
+
+## Proprietary Products
+- [MAK PulseOps ERP](https://makconsultancyservices.com/products/mak-pulseops-erp): Modular multi-branch operations, billing, and inventory suite.
+- [MAK AssistAI Omnichannel](https://makconsultancyservices.com/products/mak-assistai): Grounded WhatsApp & web AI concierge trained on company SOPs and product catalogs.
+- [MAK StayFlow Hospitality Suite](https://makconsultancyservices.com/products/mak-stayflow): Commission-free direct booking engine and room inventory hub for resorts and boutique hotels.
+
+## Solutions & Case Studies
+- [Business Solutions](https://makconsultancyservices.com/solutions): Automate Operations, Scale Your Platform, Secure Your Infrastructure, and Launch a Digital Product.
+- [MSlotus Resorts & Inn Case Study](https://makconsultancyservices.com/case-studies/mslotus-resorts-inn): Direct booking & hospitality platform for a 25-room Kolli Hills resort (`mslotusresorts.com`).
+- [Pepper Cloude Restaurant Case Study](https://makconsultancyservices.com/case-studies/pepper-cloude-restaurant): Multi-cuisine digital dining showcase and group booking enquiry platform.
+
+## Full Profile
+- [Extended Company Knowledge File](https://makconsultancyservices.com/llms-full.txt)
+- [Book a 30/60-Minute Consultation](https://makconsultancyservices.com/contact#consultation)

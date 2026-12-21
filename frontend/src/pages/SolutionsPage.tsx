@@ -32,7 +32,16 @@ export function SolutionsPage() {
           Start with the outcome you need—we combine the right services, AI capabilities, and products to deliver it.
         </p>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="mt-10 rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#F9FAFB] dark:bg-slate-900/60 p-6 sm:p-8">
+          <h2 className="font-display text-xl sm:text-2xl font-bold text-[#111827] dark:text-white">
+            How Does MAK Consultancy Services Solve Enterprise Technology Bottlenecks?
+          </h2>
+          <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+            Every MAK solution follows a structured four-step engineering path—diagnostic assessment, target architecture blueprinting, phased implementation, and failover or ROI validation—so teams eliminate manual workflows and scale reliably.
+          </p>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
           {solutions.map((sol) => (
             <Link
               key={sol.slug}
