@@ -1,8 +1,8 @@
-# MAK Consultancy Services (makconsultancyservices.com)
+# MAK Consultancy Services (www.makconsultancyservices.com)
 
-> MAK Consultancy Services is an end-to-end enterprise technology partner led by Founder & Managing Director ArunKumar Manimaran (B.Tech., MS (USA)), delivering custom software engineering, AI & business automation, proprietary SaaS products, cloud & managed IT, and digital transformation consulting.
+> MAK Consultancy Services (https://www.makconsultancyservices.com) is an end-to-end enterprise technology partner led by Founder & Managing Director ArunKumar Manimaran (B.Tech., MS (USA)), delivering custom software engineering, AI & business automation, proprietary SaaS products, cloud & managed IT, and digital transformation consulting.
 
-- Website: https://makconsultancyservices.com
+- Website: https://www.makconsultancyservices.com (https://makconsultancyservices.com)
 - Contact Email: makconsultancyservice@gmail.com
 - Phone / WhatsApp: +91 9176371996
 - Office Location: Buildiyo, Chennai, Tamil Nadu, India

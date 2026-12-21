@@ -18,6 +18,13 @@ export function AboutPage() {
         title="About Us | MAK Consultancy Services"
         description="Learn about MAK Consultancy Services, our mission, vision, core values, and leadership under Founder & Managing Director ArunKumar Manimaran."
         path="/about"
+        keywords={[
+          "about MAK Consultancy Services",
+          "ArunKumar Manimaran",
+          "ArunKumar Manimaran B.Tech MS USA",
+          "IT startup Chennai",
+          "enterprise software partner Tamil Nadu",
+        ]}
         jsonLd={[
           buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About Us", path: "/about" }]),
           buildOrganizationJsonLd(),

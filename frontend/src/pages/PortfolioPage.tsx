@@ -27,8 +27,15 @@ export function PortfolioPage() {
     <>
       <SeoHead
         title="Portfolio | MAK Consultancy Services"
-        description="Explore software, web, and digital platforms delivered by MAK Consultancy Services since our Software Services division launch in July 2026."
+        description="Explore software, web, and digital platforms delivered by www.makconsultancyservices.com since our Software Services division launch in July 2026."
         path="/portfolio"
+        keywords={[
+          "MAK Consultancy Services portfolio",
+          "software development portfolio Chennai",
+          "hospitality web applications India",
+          "restaurant digital platforms Tamil Nadu",
+          "custom web portal projects",
+        ]}
         jsonLd={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Portfolio", path: "/portfolio" }])}
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">

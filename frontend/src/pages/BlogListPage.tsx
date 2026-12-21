@@ -35,8 +35,16 @@ export function BlogListPage() {
     <>
       <SeoHead
         title="Engineering & Technology Blog | MAK Consultancy Services"
-        description="Insights on cloud-native architecture, AI automation, Django enterprise engineering, SME digital transformation, and SaaS MVPs."
+        description="Insights on cloud-native architecture, AI automation, Django enterprise engineering, SME digital transformation, and SaaS MVPs from www.makconsultancyservices.com."
         path="/blog"
+        keywords={[
+          "MAK Consultancy Services blog",
+          "cloud native architecture 2026",
+          "AI automation cost reduction",
+          "Django enterprise apps vs Node.js",
+          "SME digital transformation India",
+          "SaaS MVP to multi-tenant scale",
+        ]}
         jsonLd={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }])}
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">

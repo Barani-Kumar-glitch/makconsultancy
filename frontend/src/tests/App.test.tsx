@@ -3,6 +3,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { AppRoutes } from "../App";
+import { CORE_SITE_KEYWORDS, HOME_PAGE_KEYWORDS, buildPageKeywords } from "../data/seoKeywords";
 
 function renderRoute(path: string) {
   return render(
@@ -114,5 +115,16 @@ describe("MAK Consultancy Services Frontend Routes", () => {
     expect(
       screen.getByRole("heading", { name: /Which MAK Software Product Fits Your Operations\?/i })
     ).toBeInTheDocument();
+  });
+
+  it("provides 300+ unique Home keywords and 100+ unique keywords per page with www.makconsultancyservices.com", () => {
+    expect(HOME_PAGE_KEYWORDS.length).toBeGreaterThanOrEqual(300);
+    expect(CORE_SITE_KEYWORDS.length).toBeGreaterThanOrEqual(100);
+    expect(HOME_PAGE_KEYWORDS).toContain("www.makconsultancyservices.com");
+    expect(CORE_SITE_KEYWORDS).toContain("www.makconsultancyservices.com");
+
+    const samplePage = buildPageKeywords(["custom page intent keyword"]);
+    expect(samplePage.length).toBeGreaterThanOrEqual(100);
+    expect(samplePage[0]).toBe("custom page intent keyword");
   });
 });

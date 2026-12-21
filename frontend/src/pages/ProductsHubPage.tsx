@@ -38,6 +38,15 @@ export function ProductsHubPage() {
         title="SaaS & Proprietary Software Products | MAK Consultancy Services"
         description="Explore proprietary and white-label software products engineered by MAK Consultancy Services: MAK PulseOps ERP, MAK AssistAI Omnichannel, and MAK StayFlow Hospitality Suite."
         path="/products"
+        keywords={[
+          "MAK PulseOps ERP",
+          "MAK AssistAI Omnichannel",
+          "MAK StayFlow Hospitality Suite",
+          "multi-branch ERP software India",
+          "WhatsApp AI chatbot platform",
+          "resort direct booking software",
+          "white-label SaaS India",
+        ]}
         jsonLd={[
           buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Products", path: "/products" }]),
           ...(productFaqSchema ? [productFaqSchema] : []),

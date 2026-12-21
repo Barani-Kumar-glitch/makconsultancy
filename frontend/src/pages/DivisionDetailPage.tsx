@@ -47,6 +47,7 @@ export function DivisionDetailPage() {
         title={division.meta_title || `${division.name} | MAK Consultancy Services`}
         description={division.meta_description || division.short_description}
         path={path}
+        keywords={[division.name, ...division.services.map((s) => s.name), `${division.name} Chennai`]}
         jsonLd={schemas}
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">

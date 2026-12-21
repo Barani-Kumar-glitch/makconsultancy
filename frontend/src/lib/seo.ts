@@ -1,6 +1,9 @@
 import { DEFAULT_SITE_SETTINGS } from "../data/fallbackData";
+import { CORE_SITE_KEYWORDS, HOME_PAGE_KEYWORDS } from "../data/seoKeywords";
 
 const SITE_URL = (import.meta.env.VITE_SITE_URL || "https://makconsultancyservices.com").replace(/\/$/, "");
+
+export const DEFAULT_SEO_KEYWORDS = CORE_SITE_KEYWORDS;
 
 export function canonicalUrl(path: string): string {
   const clean = path.startsWith("/") ? path : `/${path}`;
@@ -12,8 +15,9 @@ export function buildWebSiteJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "MAK Consultancy Services",
-    alternateName: ["makconsultancyservices.com", "MAK Consultancy"],
+    alternateName: ["www.makconsultancyservices.com", "makconsultancyservices.com", "MAK Consultancy"],
     url: `${SITE_URL}/`,
+    keywords: HOME_PAGE_KEYWORDS.join(", "),
     publisher: {
       "@type": "Organization",
       name: "MAK Consultancy Services",
@@ -27,7 +31,7 @@ export function buildOrganizationJsonLd() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "MAK Consultancy Services",
-    alternateName: "makconsultancyservices.com",
+    alternateName: ["www.makconsultancyservices.com", "makconsultancyservices.com"],
     url: SITE_URL,
     logo: canonicalUrl("/mak-logo.png"),
     email: DEFAULT_SITE_SETTINGS.email,
@@ -165,13 +169,21 @@ export function buildFaqJsonLd(faqs: { question: string; answer: string }[]) {
   };
 }
 
-export function buildArticleJsonLd(title: string, description: string, author: string, publishedAt: string, path: string) {
+export function buildArticleJsonLd(
+  title: string,
+  description: string,
+  author: string,
+  publishedAt: string,
+  path: string,
+  keywords: string[] = []
+) {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: title,
     description,
     image: canonicalUrl("/mak-logo.png"),
+    keywords: keywords.length ? keywords.join(", ") : DEFAULT_SEO_KEYWORDS.join(", "),
     author: { "@type": "Person", name: author },
     datePublished: publishedAt,
     dateModified: publishedAt,

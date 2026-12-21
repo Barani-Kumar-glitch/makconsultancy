@@ -28,6 +28,7 @@ import {
   FALLBACK_DIVISIONS,
   FALLBACK_TESTIMONIALS,
 } from "../data/fallbackData";
+import { HOME_PAGE_KEYWORDS } from "../data/seoKeywords";
 import { getBlogPosts, getCaseStudies, getDivisions, getTestimonials } from "../lib/api";
 import {
   buildFaqJsonLd,
@@ -123,8 +124,9 @@ export function HomePage() {
     <>
       <SeoHead
         title="MAK Consultancy Services | End-to-End IT, AI & SaaS Solutions"
-        description="MAK Consultancy Services (makconsultancyservices.com) is an end-to-end corporate IT partner delivering custom software, AI automation, SaaS platforms, cloud DevOps, and digital transformation."
+        description="MAK Consultancy Services (www.makconsultancyservices.com) is an end-to-end corporate IT partner delivering custom software, AI automation, SaaS platforms, cloud DevOps, and digital transformation."
         path="/"
+        keywords={HOME_PAGE_KEYWORDS}
         jsonLd={[
           buildWebSiteJsonLd(),
           buildOrganizationJsonLd(),

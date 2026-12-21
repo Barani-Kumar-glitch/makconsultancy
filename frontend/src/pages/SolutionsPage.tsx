@@ -21,6 +21,13 @@ export function SolutionsPage() {
         title="Business Solutions | MAK Consultancy Services"
         description="Outcome-driven IT solutions for automating operations, scaling platforms, securing infrastructure, and launching digital products."
         path="/solutions"
+        keywords={[
+          "automate business operations AI",
+          "scale SaaS platform architecture",
+          "Zero-Trust cybersecurity hardening",
+          "launch digital product MVP",
+          "digital transformation Tamil Nadu",
+        ]}
         jsonLd={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Solutions", path: "/solutions" }])}
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">

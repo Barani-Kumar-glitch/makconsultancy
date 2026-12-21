@@ -47,6 +47,7 @@ export function BlogDetailPage() {
         title={post.meta_title || `${post.title} | MAK Blog`}
         description={post.meta_description || post.excerpt}
         path={path}
+        keywords={[post.category_name, ...post.tags.map((t) => t.name), "MAK Consultancy Services blog"]}
         type="article"
         jsonLd={[
           buildBreadcrumbJsonLd([
@@ -54,7 +55,10 @@ export function BlogDetailPage() {
             { name: "Blog", path: "/blog" },
             { name: post.title, path },
           ]),
-          buildArticleJsonLd(post.title, post.excerpt, post.author_name, post.published_at, path),
+          buildArticleJsonLd(post.title, post.excerpt, post.author_name, post.published_at, path, [
+            post.category_name,
+            ...post.tags.map((t) => t.name),
+          ]),
         ]}
       />
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14">

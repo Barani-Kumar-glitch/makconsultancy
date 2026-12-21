@@ -37,6 +37,13 @@ export function CaseStudyDetailPage() {
         title={cs.meta_title || `${cs.client_name} Case Study | MAK Consultancy Services`}
         description={cs.meta_description || cs.client_overview}
         path={path}
+        keywords={[
+          cs.client_name,
+          `${cs.client_name} case study`,
+          cs.industry_name,
+          cs.division_name,
+          ...cs.technologies.map((t) => t.name),
+        ]}
         jsonLd={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Case Studies", path: "/case-studies" },

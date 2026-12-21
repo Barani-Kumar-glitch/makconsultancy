@@ -28,6 +28,14 @@ export function ContactPage() {
         title="Contact Us & Book a Consultation | MAK Consultancy Services"
         description="Contact ArunKumar Manimaran (+91 9176371996) at MAK Consultancy Services. Submit project enquiries, quotation requests, product demos, or book a 30/60-minute consultation."
         path="/contact"
+        keywords={[
+          "contact MAK Consultancy Services",
+          "book IT consultation Chennai",
+          "software development quote India",
+          "makconsultancyservice@gmail.com",
+          "Buildiyo Chennai IT office",
+          "ArunKumar Manimaran contact",
+        ]}
         jsonLd={[
           buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Contact Us", path: "/contact" }]),
           buildLocalBusinessJsonLd(),

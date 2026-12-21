@@ -31,8 +31,9 @@ export function TechnologiesPage() {
     <>
       <SeoHead
         title="Technology Stack | MAK Consultancy Services"
-        description="Explore our battle-tested technology stack across Frontend, Backend, Mobile, Databases, Cloud/DevOps, AI/ML, and Security."
+        description="Explore our battle-tested technology stack across Frontend, Backend, Mobile, Databases, Cloud/DevOps, AI/ML, and Security at www.makconsultancyservices.com."
         path="/technologies"
+        keywords={techs.map((t) => `${t.name} ${t.category} development`)}
         jsonLd={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Technologies", path: "/technologies" }])}
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">

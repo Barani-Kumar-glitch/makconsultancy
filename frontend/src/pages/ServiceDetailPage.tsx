@@ -49,6 +49,13 @@ export function ServiceDetailPage() {
         title={service.meta_title || `${service.name} | MAK Consultancy Services`}
         description={service.meta_description || service.short_description}
         path={path}
+        keywords={[
+          service.name,
+          service.division_name,
+          `${service.name} Chennai`,
+          `${service.name} India`,
+          ...(service.technologies?.map((t) => t.name) || []),
+        ]}
         jsonLd={schemas}
       />
 

@@ -3,6 +3,7 @@ import { CheckCircle2, Handshake, Send } from "lucide-react";
 import { SeoHead } from "../components/seo/SeoHead";
 import { Breadcrumbs } from "../components/layout/Breadcrumbs";
 import { FALLBACK_PARTNERS } from "../data/fallbackData";
+import { PARTNER_ALLIANCE_KEYWORDS } from "../data/seoKeywords";
 import { getPartners, submitJsonLead } from "../lib/api";
 import { trackFormSubmission } from "../lib/analytics";
 import { buildBreadcrumbJsonLd } from "../lib/seo";
@@ -49,8 +50,9 @@ export function PartnershipsPage() {
     <>
       <SeoHead
         title="Partnerships | MAK Consultancy Services"
-        description="Partner with MAK Consultancy Services across Technology, Reseller/Referral, Client Alliance, and Academic models."
+        description="Partner with MAK Consultancy Services (www.makconsultancyservices.com) across Technology, Reseller/Referral, Client Alliance, and Academic models."
         path="/partnerships"
+        keywords={PARTNER_ALLIANCE_KEYWORDS}
         jsonLd={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Partnerships", path: "/partnerships" }])}
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">

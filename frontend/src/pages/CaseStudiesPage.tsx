@@ -19,8 +19,15 @@ export function CaseStudiesPage() {
     <>
       <SeoHead
         title="Client Case Studies | MAK Consultancy Services"
-        description="Read detailed hospitality and enterprise case studies including MSlotus Resorts & Inn and Pepper Cloude Restaurant."
+        description="Read detailed hospitality and enterprise case studies from www.makconsultancyservices.com including MSlotus Resorts & Inn and Pepper Cloude Restaurant."
         path="/case-studies"
+        keywords={[
+          "MAK Consultancy Services case studies",
+          "MSlotus Resorts and Inn case study",
+          "Pepper Cloude Restaurant case study",
+          "mslotusresorts.com developer",
+          "hospitality website case study Tamil Nadu",
+        ]}
         jsonLd={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Case Studies", path: "/case-studies" }])}
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">

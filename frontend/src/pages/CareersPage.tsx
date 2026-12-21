@@ -4,6 +4,7 @@ import { ArrowRight, Briefcase, HeartHandshake, MapPin } from "lucide-react";
 import { SeoHead } from "../components/seo/SeoHead";
 import { Breadcrumbs } from "../components/layout/Breadcrumbs";
 import { FALLBACK_JOBS } from "../data/fallbackData";
+import { CAREER_CANDIDATE_KEYWORDS } from "../data/seoKeywords";
 import { getJobs } from "../lib/api";
 import { buildBreadcrumbJsonLd } from "../lib/seo";
 import type { JobOpening } from "../types";
@@ -30,8 +31,9 @@ export function CareersPage() {
     <>
       <SeoHead
         title="Careers at MAK Consultancy Services | Join Our Engineering & Growth Team"
-        description="MAK Consultancy Services is actively expanding across all IT services and SaaS products. Explore open roles or submit an open application."
+        description="MAK Consultancy Services (www.makconsultancyservices.com) is actively expanding across all IT services and SaaS products. Explore open roles or submit an open application."
         path="/careers"
+        keywords={CAREER_CANDIDATE_KEYWORDS}
         jsonLd={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Careers", path: "/careers" }])}
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">

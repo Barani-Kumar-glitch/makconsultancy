@@ -1,28 +1,46 @@
 import { Helmet } from "react-helmet-async";
 import { GA4_ID } from "../../lib/analytics";
+import { buildPageKeywords } from "../../data/seoKeywords";
 import { canonicalUrl } from "../../lib/seo";
 
 interface SeoHeadProps {
   title: string;
   description: string;
   path: string;
+  keywords?: string | string[];
   type?: "website" | "article";
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noIndex?: boolean;
 }
 
-export function SeoHead({ title, description, path, type = "website", jsonLd, noIndex = false }: SeoHeadProps) {
+export function SeoHead({
+  title,
+  description,
+  path,
+  keywords,
+  type = "website",
+  jsonLd,
+  noIndex = false,
+}: SeoHeadProps) {
   const canonical = canonicalUrl(path);
   const ogImage = canonicalUrl("/mak-logo.png");
   const googleVerify = import.meta.env.VITE_GOOGLE_SITE_VERIFICATION || "";
   const bingVerify = import.meta.env.VITE_BING_VERIFICATION || "";
   const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 
+  const keywordList = Array.isArray(keywords)
+    ? keywords
+    : typeof keywords === "string" && keywords.trim()
+      ? keywords.split(",").map((k) => k.trim()).filter(Boolean)
+      : [];
+  const mergedKeywords = buildPageKeywords(keywordList);
+
   return (
     <Helmet>
       <html lang="en" />
       <title>{title}</title>
       <meta name="description" content={description} />
+      {!noIndex && <meta name="keywords" content={mergedKeywords.join(", ")} />}
       <meta
         name="robots"
         content={

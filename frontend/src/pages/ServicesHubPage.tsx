@@ -21,6 +21,15 @@ export function ServicesHubPage() {
         title="IT Services Across 5 Business Divisions | MAK Consultancy Services"
         description="Explore all five MAK Consultancy Services divisions: Software Development, AI & Automation, SaaS Products, Cloud & Managed IT, and IT Consulting."
         path="/services"
+        keywords={[
+          "IT services Chennai",
+          "custom web application development",
+          "mobile app development Tamil Nadu",
+          "AI chatbots and RPA automation",
+          "multi-tenant SaaS development",
+          "AWS cloud migration and DevOps",
+          "IT architecture audit",
+        ]}
         jsonLd={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])}
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">

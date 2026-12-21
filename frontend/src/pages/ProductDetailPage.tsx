@@ -38,6 +38,13 @@ export function ProductDetailPage() {
         title={product.meta_title || `${product.name} | MAK Products`}
         description={product.meta_description || product.tagline}
         path={path}
+        keywords={[
+          product.name,
+          product.division_name,
+          ...(product.technologies?.map((t) => t.name) || []),
+          "SaaS product demo",
+          "white-label enterprise software",
+        ]}
         jsonLd={[
           buildBreadcrumbJsonLd([
             { name: "Home", path: "/" },

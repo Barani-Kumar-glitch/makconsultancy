@@ -21,6 +21,15 @@ export function IndustriesPage() {
         title="Industries We Serve | MAK Consultancy Services"
         description="Industry-specific IT, software, and AI automation solutions across Hospitality, Food & Beverage, Healthcare, Retail, Education, Manufacturing, Real Estate, and Logistics."
         path="/industries"
+        keywords={[
+          "hospitality booking software India",
+          "restaurant digital platform",
+          "healthcare IT solutions",
+          "retail ecommerce ERP",
+          "edtech LMS platform",
+          "manufacturing AI automation",
+          "logistics dispatch software",
+        ]}
         jsonLd={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Industries", path: "/industries" }])}
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
