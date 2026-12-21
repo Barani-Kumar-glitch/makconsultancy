@@ -1,7 +1,7 @@
 import { DEFAULT_SITE_SETTINGS } from "../data/fallbackData";
 import { CORE_SITE_KEYWORDS, HOME_PAGE_KEYWORDS } from "../data/seoKeywords";
 
-const SITE_URL = (import.meta.env.VITE_SITE_URL || "https://makconsultancyservices.com").replace(/\/$/, "");
+const SITE_URL = (import.meta.env.ORIGIN_SITE_URL || "https://makconsultancyservices.com").replace(/\/$/, "");
 
 export const DEFAULT_SEO_KEYWORDS = CORE_SITE_KEYWORDS;
 

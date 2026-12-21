@@ -151,7 +151,7 @@ export function ContactPage() {
                 <p className="text-xs text-slate-500 mb-4">
                   Select a slot below or schedule via{" "}
                   <a
-                    href={import.meta.env.VITE_CALENDLY_URL || "https://calendly.com/mak-consultancy"}
+                    href={import.meta.env.ORIGIN_CALENDLY_URL || "https://calendly.com/mak-consultancy"}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="underline text-[#B8860B]"

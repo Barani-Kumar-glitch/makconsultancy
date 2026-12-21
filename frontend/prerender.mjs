@@ -9,7 +9,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(__dirname, "dist");
 const publicDir = path.resolve(__dirname, "public");
 const ssrEntry = pathToFileURL(path.resolve(__dirname, "dist-ssr/entry-server.js")).href;
-const SITE_URL = (process.env.VITE_SITE_URL || "https://makconsultancyservices.com").replace(/\/$/, "");
+const SITE_URL = (process.env.ORIGIN_SITE_URL || "https://makconsultancyservices.com").replace(/\/$/, "");
 const LAST_MOD = new Date().toISOString().slice(0, 10);
 
 const ROUTES = [

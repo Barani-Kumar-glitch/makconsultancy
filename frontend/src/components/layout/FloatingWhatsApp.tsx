@@ -2,7 +2,7 @@ import { MessageCircle, Phone } from "lucide-react";
 import { DEFAULT_SITE_SETTINGS } from "../../data/fallbackData";
 import { trackWhatsAppClick } from "../../lib/analytics";
 
-export function buildWhatsAppHref(message: string, phone = import.meta.env.VITE_WHATSAPP_NUMBER || "919176371996") {
+export function buildWhatsAppHref(message: string, phone = import.meta.env.ORIGIN_WHATSAPP_NUMBER || "919176371996") {
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
 
