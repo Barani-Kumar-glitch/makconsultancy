@@ -24,7 +24,7 @@ export function SeoHead({
 }: SeoHeadProps) {
   const canonical = canonicalUrl(path);
   const ogImage = canonicalUrl("/mak-logo.png");
-  const googleVerify = import.meta.env.ORIGIN_GOOGLE_SITE_VERIFICATION || "";
+  const googleVerify = import.meta.env.GOOGLE_SITE_VERIFICATION || "";
   const bingVerify = import.meta.env.ORIGIN_BING_VERIFICATION || "";
   const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 

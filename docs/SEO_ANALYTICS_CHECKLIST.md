@@ -11,7 +11,7 @@
 - [x] GA4 `gtag.js` integration (`SeoHead.tsx` + `src/lib/analytics.ts`)
 
 ## External Actions Required Outside the Codebase
-1. **Verify Search Console & Bing Webmaster Tools**: Add `ORIGIN_GOOGLE_SITE_VERIFICATION` and `ORIGIN_BING_VERIFICATION` to `.env`, redeploy (`npm run build:ssg`), verify `https://makconsultancyservices.com`, and submit `https://makconsultancyservices.com/sitemap.xml`.
+1. **Verify Search Console & Bing Webmaster Tools**: Add `GOOGLE_SITE_VERIFICATION` and `ORIGIN_BING_VERIFICATION` to `.env`, redeploy (`npm run build:ssg`), verify `https://makconsultancyservices.com`, and submit `https://makconsultancyservices.com/sitemap.xml`.
 2. **Claim & Verify Google Business Profile**: Claim the Chennai location (`Buildiyo`, `+91 9176371996`, `makconsultancyservice@gmail.com`, `https://makconsultancyservices.com`) and request genuine client reviews.
 3. **Off-Site Mentions & Quality Backlinks**: List MAK Consultancy Services on industry directories (Clutch, GoodFirms, LinkedIn Company Page, GitHub, YouTube, Reddit/dev communities) and link back to `https://makconsultancyservices.com`.
 4. **Refresh Content & Monitor Citations**: Update case study metrics/dates quarterly and test target queries in Google AI Overviews, ChatGPT Search, and Perplexity alongside Search Console impressions/clicks.
