@@ -75,7 +75,7 @@ const HOME_FAQS = [
   {
     question: "Who leads MAK Consultancy Services and where is the company located?",
     answer:
-      "MAK Consultancy Services is led by Founder & Managing Director ArunKumar Manimaran (B.Tech., MS (USA)) out of Buildiyo in Chennai, Tamil Nadu, India, serving clients across India and worldwide. Reach the team directly at +91 9176371996 or makconsultancyservice@gmail.com.",
+      "MAK Consultancy Services is led by Founder & Managing Director ArunKumar Manimaran (B.Tech., MS (USA)) out of Velachery in Chennai, Tamil Nadu, India, serving clients across India and worldwide. Reach the team directly at +91 9176371996 or makconsultancyservice@gmail.com.",
   },
 ];
 

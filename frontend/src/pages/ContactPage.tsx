@@ -26,14 +26,14 @@ export function ContactPage() {
     <>
       <SeoHead
         title="Contact & Book Consultation Chennai | MAK Consultancy"
-        description="Contact ArunKumar Manimaran (+91 9176371996) in Chennai at Buildiyo. Request software quotes, live SaaS demos, or book a 30/60-minute consultation."
+        description="Contact ArunKumar Manimaran (+91 9176371996) in Velachery, Chennai. Request software quotes, live SaaS demos, or book a 30/60-minute consultation."
         path="/contact"
         keywords={[
           "contact MAK Consultancy Services",
           "book IT consultation Chennai",
           "software development quote India",
           "makconsultancyservice@gmail.com",
-          "Buildiyo Chennai IT office",
+          "Velachery Chennai IT office",
           "ArunKumar Manimaran contact",
         ]}
         jsonLd={[

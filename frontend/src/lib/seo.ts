@@ -55,9 +55,10 @@ export function buildOrganizationJsonLd() {
     ],
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Buildiyo",
+      streetAddress: "155, Spic Nagar, C Block, Sarathy Nagar, Velachery",
       addressLocality: "Chennai",
       addressRegion: "Tamil Nadu",
+      postalCode: "600042",
       addressCountry: "IN",
     },
     contactPoint: {
@@ -84,14 +85,15 @@ export function buildLocalBusinessJsonLd() {
     hasMap: DEFAULT_SITE_SETTINGS.google_maps_url,
     geo: {
       "@type": "GeoCoordinates",
-      latitude: 12.9747016,
-      longitude: 80.220869,
+      latitude: 12.974614037666733,
+      longitude: 80.22109929479863,
     },
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Buildiyo",
+      streetAddress: "155, Spic Nagar, C Block, Sarathy Nagar, Velachery",
       addressLocality: "Chennai",
       addressRegion: "Tamil Nadu",
+      postalCode: "600042",
       addressCountry: "IN",
     },
     areaServed: ["Chennai", "Tamil Nadu", "India", "Worldwide"],

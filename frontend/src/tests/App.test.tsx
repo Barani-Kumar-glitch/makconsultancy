@@ -41,18 +41,21 @@ describe("MAK Consultancy Services Frontend Routes", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders Contact page with updated email and Buildiyo location link", () => {
+  it("renders Contact page with updated email and Velachery location link and embed", () => {
     renderRoute("/contact");
     expect(screen.getAllByText(/makconsultancyservice@gmail\.com/i).length).toBeGreaterThan(0);
-    const mapLinks = screen.getAllByRole("link", { name: /Buildiyo/i });
+    const mapLinks = screen.getAllByRole("link", { name: /155, Spic Nagar, C Block, Sarathy Nagar, Velachery/i });
     expect(mapLinks.length).toBeGreaterThan(0);
     expect(mapLinks[0]).toHaveAttribute(
       "href",
-      expect.stringContaining("https://www.google.com/maps/place/Buildiyo/")
+      expect.stringContaining("https://www.google.com/maps/search/?api=1")
     );
-    expect(
-      screen.getByTitle("MAK Consultancy Services Office Location")
-    ).toBeInTheDocument();
+    const iframe = screen.getByTitle("MAK Consultancy Services Office Location");
+    expect(iframe).toBeInTheDocument();
+    expect(iframe).toHaveAttribute(
+      "src",
+      expect.stringContaining("https://www.google.com/maps/embed?pb=")
+    );
   });
 
   it("keeps primary nav to 7 links (Home..Industries + Contact Us) and puts others in Menu bar", () => {

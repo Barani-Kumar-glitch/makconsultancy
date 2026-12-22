@@ -24,10 +24,11 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   phone: "+91 9176371996",
   email: "makconsultancyservice@gmail.com",
   whatsapp_number: "919176371996",
-  office_address: "Buildiyo, Chennai, Tamil Nadu, India",
+  office_address: "155, Spic Nagar, C Block, Sarathy Nagar, Velachery, Chennai, Tamil Nadu-600042, India",
   google_maps_url:
-    "https://www.google.com/maps/place/Buildiyo/@12.9747068,80.2182941,17z/data=!3m1!4b1!4m6!3m5!1s0x3a525d22bae9f72d:0x5cf393fd954cd22a!8m2!3d12.9747016!4d80.220869!16s%2Fg%2F11whrfgtmh?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D",
-  google_maps_embed_url: "https://maps.google.com/maps?q=12.9747016,80.220869&z=17&output=embed",
+    "https://www.google.com/maps/search/?api=1&query=MAK+Consultancy+Services,+155,+Spic+Nagar,+C+Block,+Sarathy+Nagar,+Velachery,+Chennai,+Tamil+Nadu+600042",
+  google_maps_embed_url:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d242.99730086883858!2d80.22109929479863!3d12.974614037666733!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525dca04d41941%3A0xb125d02341f81d68!2sMAK%20Consultancy%20Services!5e0!3m2!1sen!2sin!4v1797934103527!5m2!1sen!2sin",
   calendly_url: "https://calendly.com/mak-consultancy",
   social_links: {
     linkedin: "https://www.linkedin.com/company/mak-consultancy-services",

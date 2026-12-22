@@ -23,8 +23,8 @@ export const DOMAIN_BRAND_KEYWORDS: string[] = [
   "ArunKumar Manimaran Founder Managing Director",
   "makconsultancyservice@gmail.com",
   "+91 9176371996",
-  "Buildiyo Chennai MAK Consultancy",
-  "MAK Consultancy Buildiyo Chennai",
+  "Velachery Chennai MAK Consultancy",
+  "MAK Consultancy Velachery Chennai",
   "MAK Consultancy July 2026 software division",
 ];
 
@@ -199,7 +199,7 @@ export const GEO_CONVERSATIONAL_KEYWORDS: string[] = [
   "trusted software company for hospitality and restaurants India",
   "enterprise architecture audit and cloud migration partner Chennai",
   "one stop IT services AI automation SaaS cloud consulting India",
-  "verified IT consultancy near Buildiyo Chennai",
+  "verified IT consultancy in Velachery Chennai",
   "contact MAK Consultancy Services on WhatsApp +91 9176371996",
   "MAK Consultancy Services services products solutions overview",
   "what projects has MAK Consultancy Services delivered",
