@@ -18,8 +18,8 @@ export function IndustriesPage() {
   return (
     <>
       <SeoHead
-        title="Industries We Serve | MAK Consultancy Services"
-        description="Industry-specific IT, software, and AI automation solutions across Hospitality, Food & Beverage, Healthcare, Retail, Education, Manufacturing, Real Estate, and Logistics."
+        title="Industries: Hospitality, Healthcare & Retail | MAK"
+        description="Industry-specific software & AI solutions for Hospitality, Restaurants, Healthcare, Retail, Education, Manufacturing, Real Estate & Logistics."
         path="/industries"
         keywords={[
           "hospitality booking software India",

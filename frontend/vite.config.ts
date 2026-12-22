@@ -4,17 +4,19 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { handleChatRequest } from "./server/chatHandler";
+import { handleContactRequest } from "./server/contactHandler";
 
-function attachChatMiddleware(
+function attachJsonPostMiddleware(
   middlewares: {
     use: (
       path: string,
       fn: (req: IncomingMessage, res: ServerResponse, next: () => void) => void
     ) => void;
   },
-  rootDir: string
+  route: string,
+  handler: (parsed: Record<string, unknown>) => Promise<unknown>
 ) {
-  middlewares.use("/api/chat", (req, res, next) => {
+  middlewares.use(route, (req, res, next) => {
     if (req.method !== "POST") {
       if (req.method === "OPTIONS") {
         res.statusCode = 204;
@@ -28,39 +30,55 @@ function attachChatMiddleware(
     let raw = "";
     req.on("data", (chunk) => {
       raw += chunk;
-      if (raw.length > 64 * 1024) req.destroy();
+      if (raw.length > 128 * 1024) req.destroy();
     });
     req.on("end", async () => {
       try {
-        const parsed = JSON.parse(raw || "{}") as { messages?: unknown };
-        const result = await handleChatRequest(parsed.messages, rootDir);
+        const parsed = JSON.parse(raw || "{}") as Record<string, unknown>;
+        const result = await handler(parsed);
         res.statusCode = 200;
         res.setHeader("Content-Type", "application/json");
         res.end(JSON.stringify(result));
-      } catch {
+      } catch (err) {
         res.statusCode = 400;
         res.setHeader("Content-Type", "application/json");
-        res.end(JSON.stringify({ error: "Invalid chat request" }));
+        res.end(
+          JSON.stringify({
+            error: err instanceof Error ? err.message : "Invalid request",
+          })
+        );
       }
     });
   });
 }
 
-function makChatApiPlugin(): Plugin {
+function makApiPlugin(): Plugin {
+  const mount = (
+    middlewares: Parameters<typeof attachJsonPostMiddleware>[0],
+    rootDir: string
+  ) => {
+    attachJsonPostMiddleware(middlewares, "/api/chat", (body) =>
+      handleChatRequest(body.messages, rootDir)
+    );
+    attachJsonPostMiddleware(middlewares, "/api/contact", (body) =>
+      handleContactRequest(body, rootDir)
+    );
+  };
+
   return {
-    name: "mak-chat-api",
+    name: "mak-api-middleware",
     configureServer(server) {
-      attachChatMiddleware(server.middlewares, server.config.root);
+      mount(server.middlewares, server.config.root);
     },
     configurePreviewServer(server) {
-      attachChatMiddleware(server.middlewares, server.config.root);
+      mount(server.middlewares, server.config.root);
     },
   };
 }
 
 export default defineConfig({
   envDir: fs.existsSync(path.resolve(__dirname, ".env")) ? "." : "..",
-  plugins: [react(), makChatApiPlugin()],
+  plugins: [react(), makApiPlugin()],
   ssr: {
     noExternal: ["react-helmet-async"],
   },

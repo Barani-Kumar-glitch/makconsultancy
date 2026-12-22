@@ -26,8 +26,8 @@ export function PortfolioPage() {
   return (
     <>
       <SeoHead
-        title="Portfolio | MAK Consultancy Services"
-        description="Explore software, web, and digital platforms delivered by www.makconsultancyservices.com since our Software Services division launch in July 2026."
+        title="Software & Web Delivery Portfolio | MAK Consultancy Services"
+        description="Explore live software, resort booking & restaurant web platforms delivered by MAK Consultancy Services in Chennai since our July 2026 division launch."
         path="/portfolio"
         keywords={[
           "MAK Consultancy Services portfolio",

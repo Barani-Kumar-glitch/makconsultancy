@@ -18,8 +18,8 @@ export function CaseStudiesPage() {
   return (
     <>
       <SeoHead
-        title="Client Case Studies | MAK Consultancy Services"
-        description="Read detailed hospitality and enterprise case studies from www.makconsultancyservices.com including MSlotus Resorts & Inn and Pepper Cloude Restaurant."
+        title="Software & Resort Booking Case Studies | MAK Consultancy"
+        description="Read verified delivery case studies from MAK Consultancy Services including MSlotus Resorts & Inn direct booking platform and Pepper Cloude Restaurant."
         path="/case-studies"
         keywords={[
           "MAK Consultancy Services case studies",

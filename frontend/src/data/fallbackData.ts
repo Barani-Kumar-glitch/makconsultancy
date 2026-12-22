@@ -13,6 +13,7 @@ import type {
   Technology,
   Testimonial,
 } from "../types";
+import { DIVISION_META, INDUSTRY_ENRICHMENTS, SERVICE_ENRICHMENTS } from "./serviceDetails";
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   company_name: "MAK Consultancy Services",
@@ -66,6 +67,7 @@ export const FALLBACK_DIVISIONS: Division[] = [
     id: 1,
     name: "Software Development Services",
     slug: "software-development",
+    ...DIVISION_META["software-development"],
     short_description: "Custom web, mobile, enterprise applications, APIs, UI/UX design, and QA engineered for scale.",
     full_description: "<p>Custom web, mobile, enterprise applications, APIs, UI/UX design, and QA engineered for scale with enterprise governance and measurable ROI.</p>",
     icon_name: "Code2",
@@ -87,6 +89,7 @@ export const FALLBACK_DIVISIONS: Division[] = [
     id: 2,
     name: "Artificial Intelligence & Business Automation",
     slug: "ai-automation",
+    ...DIVISION_META["ai-automation"],
     short_description: "AI chatbots, workflow automation, ML, computer vision, NLP, and RPA that eliminate manual bottlenecks.",
     full_description: "<p>Practical enterprise AI solutions, grounded RAG assistants, and workflow automation engineered to cut operational turnaround time.</p>",
     icon_name: "Bot",
@@ -107,6 +110,7 @@ export const FALLBACK_DIVISIONS: Division[] = [
     id: 3,
     name: "SaaS & Proprietary Software Products",
     slug: "saas-products",
+    ...DIVISION_META["saas-products"],
     short_description: "End-to-end SaaS platforms, MVP roadmaps, white-label software, and multi-tenant subscription architectures.",
     full_description: "<p>From product roadmap & MVP launch to multi-tenant subscription billing and proprietary vertical SaaS platforms.</p>",
     icon_name: "Layers",
@@ -125,6 +129,7 @@ export const FALLBACK_DIVISIONS: Division[] = [
     id: 4,
     name: "Cloud & Managed IT Services",
     slug: "cloud-managed-it",
+    ...DIVISION_META["cloud-managed-it"],
     short_description: "Cloud migrations (AWS/Azure/GCP), CI/CD DevOps, cybersecurity monitoring, and automated disaster recovery.",
     full_description: "<p>High-availability cloud infrastructure, DevOps automation, cybersecurity hardening, and tested disaster recovery.</p>",
     icon_name: "Cloud",
@@ -144,6 +149,7 @@ export const FALLBACK_DIVISIONS: Division[] = [
     id: 5,
     name: "IT Consulting & Digital Transformation",
     slug: "it-consulting",
+    ...DIVISION_META["it-consulting"],
     short_description: "Technology audits, digital roadmaps, ERP/CRM implementation, process optimization, and change management.",
     full_description: "<p>Strategic advisory aligning architecture, ERP/CRM modernization, and operational workflows to measurable business goals.</p>",
     icon_name: "Compass",
@@ -161,28 +167,38 @@ export const FALLBACK_DIVISIONS: Division[] = [
 ];
 
 export const FALLBACK_SERVICES: Service[] = FALLBACK_DIVISIONS.flatMap((d) =>
-  d.services.map((s) => ({
-    ...s,
-    division: d.id,
-    overview: `<p>${s.short_description}</p><p>MAK Consultancy Services pairs senior architecture with disciplined engineering to deliver secure, scalable outcomes.</p>`,
-    features: [
-      "Dedicated Solution Architect & Technical Lead",
-      "Security-by-design & role-based access control",
-      "Automated test coverage & CI/CD delivery",
-      "Full documentation & post-launch SLA options",
-    ],
-    benefits: [
-      "Faster time-to-market with predictable sprint milestones",
-      "Lower total cost of ownership through clean modular architecture",
-      "Enterprise-grade scalability from day one",
-    ],
-    technologies: FALLBACK_TECHNOLOGIES.slice(0, 4),
-    delivery_process: ["Discover", "Strategize", "Design", "Build", "Launch", "Support"],
-    faqs: [
-      { question: `What is the typical timeline for ${s.name}?`, answer: "Discovery takes 1–2 weeks; initial production releases typically ship within 4–10 weeks depending on scope." },
-      { question: "Do we retain full IP and source code ownership?", answer: "Yes. Upon milestone completion, 100% of custom source code belongs to your organization." },
-    ],
-  }))
+  d.services.map((s) => {
+    const rich = SERVICE_ENRICHMENTS[s.slug];
+    const mappedTech = rich
+      ? FALLBACK_TECHNOLOGIES.filter((t) => rich.techSlugs.includes(t.slug))
+      : FALLBACK_TECHNOLOGIES.slice(0, 4);
+    return {
+      ...s,
+      division: d.id,
+      meta_title: rich?.meta_title || `${s.name} | MAK Consultancy Services`,
+      meta_description: rich?.meta_description || s.short_description,
+      overview:
+        rich?.overview ||
+        `<p>${s.short_description}</p><p>MAK Consultancy Services pairs senior architecture with disciplined engineering to deliver secure, scalable outcomes.</p>`,
+      features: rich?.features || [
+        "Dedicated Solution Architect & Technical Lead",
+        "Security-by-design & role-based access control",
+        "Automated test coverage & CI/CD delivery",
+        "Full documentation & post-launch SLA options",
+      ],
+      benefits: rich?.benefits || [
+        "Faster time-to-market with predictable sprint milestones",
+        "Lower total cost of ownership through clean modular architecture",
+        "Enterprise-grade scalability from day one",
+      ],
+      technologies: mappedTech.length ? mappedTech : FALLBACK_TECHNOLOGIES.slice(0, 4),
+      delivery_process: rich?.delivery_process || ["Discover", "Strategize", "Design", "Build", "Launch", "Support"],
+      faqs: rich?.faqs || [
+        { question: `What is the typical timeline for ${s.name}?`, answer: "Discovery takes 1–2 weeks; initial production releases typically ship within 4–10 weeks depending on scope." },
+        { question: "Do we retain full IP and source code ownership?", answer: "Yes. Upon milestone completion, 100% of custom source code belongs to your organization." },
+      ],
+    };
+  })
 );
 
 export const FALLBACK_PRODUCTS: Product[] = [
@@ -193,6 +209,9 @@ export const FALLBACK_PRODUCTS: Product[] = [
     division_name: "SaaS & Proprietary Software Products",
     name: "MAK PulseOps ERP",
     slug: "mak-pulseops-erp",
+    meta_title: "MAK PulseOps ERP Software India | MAK Consultancy",
+    meta_description:
+      "Modular multi-branch ERP for GST billing, stock alerts & role-based enterprise dashboards in India. Book a live MAK PulseOps demo today.",
     tagline: "Modular multi-branch operations, billing, and inventory suite for growing enterprises.",
     description: "<p>Modular multi-branch operations, billing, and inventory suite available as cloud SaaS or white-label enterprise deployment.</p>",
     key_features: ["Multi-tenant role-based dashboards", "Automated GST & subscription invoicing", "Real-time stock & procurement alerts", "REST API webhooks for third-party apps"],
@@ -213,6 +232,9 @@ export const FALLBACK_PRODUCTS: Product[] = [
     division_name: "Artificial Intelligence & Business Automation",
     name: "MAK AssistAI Omnichannel",
     slug: "mak-assistai",
+    meta_title: "MAK AssistAI WhatsApp Chatbot | MAK Consultancy Services",
+    meta_description:
+      "Grounded RAG AI concierge for WhatsApp Business & web chat trained on your SOPs and catalog with CRM handoff. Request a live demo.",
     tagline: "WhatsApp & web AI concierge trained on your SOPs, booking rules, and product catalog.",
     description: "<p>Grounded AI assistant unifying WhatsApp Business, web chat, and CRM lead qualification.</p>",
     key_features: ["WhatsApp Business & Web widget sync", "RAG knowledge base with citation guardrails", "Human handoff to sales or support desk", "Analytics on resolution rate & lead capture"],
@@ -233,6 +255,9 @@ export const FALLBACK_PRODUCTS: Product[] = [
     division_name: "SaaS & Proprietary Software Products",
     name: "MAK StayFlow Hospitality Suite",
     slug: "mak-stayflow",
+    meta_title: "MAK StayFlow Hotel Booking Software | MAK Consultancy",
+    meta_description:
+      "Commission-free resort & boutique hotel direct booking engine with room inventory, seasonal tariffs & WhatsApp alerts. Schedule a demo.",
     tagline: "Direct booking engine, room inventory, and guest enquiry hub tailored for resorts & boutique hotels.",
     description: "<p>Commission-free reservation portal, room category manager, and instant WhatsApp alerts built for hospitality operators.</p>",
     key_features: ["Commission-free direct reservation portal", "Room category & seasonal tariff manager", "Instant WhatsApp & email booking alerts", "SEO-optimized property landing pages"],
@@ -252,6 +277,9 @@ export const FALLBACK_SOLUTIONS: Solution[] = [
     id: 1,
     name: "Automate Operations",
     slug: "automate-operations",
+    meta_title: "Automate Business Operations with AI | MAK Consultancy",
+    meta_description:
+      "Eliminate manual data entry, spreadsheets & slow approvals with AI agents, RPA bots & unified API workflows in Chennai by MAK Consultancy.",
     problem_statement: "Eliminate repetitive manual data entry, fragmented spreadsheets, and slow approval chains.",
     summary: "Combine AI agents, RPA bots, and unified API workflows to cut operational turnaround time.",
     overview: "<p>Eliminate repetitive manual data entry, fragmented spreadsheets, and slow approval chains using grounded AI and API orchestration.</p>",
@@ -265,6 +293,9 @@ export const FALLBACK_SOLUTIONS: Solution[] = [
     id: 2,
     name: "Scale Your Platform",
     slug: "scale-your-platform",
+    meta_title: "Scale SaaS & Cloud Architecture | MAK Consultancy Services",
+    meta_description:
+      "Prepare legacy or monolithic apps for 10x traffic with PostgreSQL tuning, Redis caching, Docker & CI/CD pipelines by MAK Consultancy.",
     problem_statement: "Prepare legacy or monolithic applications for 10x user traffic and multi-region reliability.",
     summary: "Re-architect databases, caching, containers, and CI/CD pipelines for predictable high availability.",
     overview: "<p>Re-architect databases, caching, containers, and CI/CD pipelines for predictable high availability.</p>",
@@ -278,6 +309,9 @@ export const FALLBACK_SOLUTIONS: Solution[] = [
     id: 3,
     name: "Secure Your Infrastructure",
     slug: "secure-your-infrastructure",
+    meta_title: "Zero-Trust Cloud & App Security | MAK Consultancy Services",
+    meta_description:
+      "Protect customer portals & cloud workloads with 2FA, WAF, CSP hardening, encrypted backups & OWASP audits by MAK Consultancy Services.",
     problem_statement: "Protect customer data, admin portals, and cloud workloads against modern cyber threats.",
     summary: "Implement Zero-Trust access, 2FA, WAF/CSP hardening, encrypted backups, and continuous audits.",
     overview: "<p>Implement Zero-Trust access, 2FA, WAF/CSP hardening, encrypted backups, and continuous audits.</p>",
@@ -291,6 +325,9 @@ export const FALLBACK_SOLUTIONS: Solution[] = [
     id: 4,
     name: "Launch a Digital Product",
     slug: "launch-a-digital-product",
+    meta_title: "Launch a SaaS or Mobile Product MVP | MAK Consultancy",
+    meta_description:
+      "Turn your concept into a revenue-ready SaaS or mobile product rapidly with Figma UX, full-stack MVP sprints & billing by MAK Consultancy.",
     problem_statement: "Turn a validated business concept into a revenue-ready SaaS or mobile product rapidly.",
     summary: "From UX prototyping and MVP engineering to subscription billing and cloud launch.",
     overview: "<p>From UX prototyping and MVP engineering to subscription billing and cloud launch.</p>",
@@ -302,7 +339,7 @@ export const FALLBACK_SOLUTIONS: Solution[] = [
   },
 ];
 
-export const FALLBACK_INDUSTRIES: Industry[] = [
+export const FALLBACK_INDUSTRIES: Industry[] = ([
   { id: 1, name: "Hospitality & Resorts", slug: "hospitality-resorts", tagline: "Direct booking engines, property management portals, and guest automation for resorts & hotels.", description: "Tailored digital platforms for resorts, inns, and boutique properties.", tailored_messaging: "<p>Empowering hospitality brands like MSlotus Resorts & Inn with commission-free direct bookings, room showcases, and guest automation.</p>", challenges: ["OTA commission dependency", "Fragmented enquiry handling", "Low mobile booking conversion"], relevant_services: FALLBACK_DIVISIONS[0].services.slice(0, 3), icon_name: "Hotel" },
   { id: 2, name: "Food & Beverage", slug: "food-beverage", tagline: "Digital menus, table reservation systems, cloud kitchen workflows, and omnichannel guest engagement.", description: "Modern web experiences and ordering/reservation flows for restaurants.", tailored_messaging: "<p>Helping dining brands like Pepper Cloude Restaurant showcase multi-cuisine menus and streamline guest bookings.</p>", challenges: ["Lack of direct reservation visibility", "Manual group dining enquiries", "Disconnected kitchen/POS data"], relevant_services: FALLBACK_DIVISIONS[0].services.slice(0, 3), icon_name: "UtensilsCrossed" },
   { id: 3, name: "Healthcare", slug: "healthcare", tagline: "Patient portals, appointment automation, and secure clinical analytics.", description: "Secure digital infrastructure for clinics, diagnostics, and care providers.", tailored_messaging: "<p>Security-first patient engagement, encrypted records, and intelligent appointment scheduling.</p>", challenges: ["Patient intake bottlenecks", "Strict data privacy requirements", "Legacy appointment tools"], relevant_services: FALLBACK_DIVISIONS[3].services.slice(2, 4), icon_name: "HeartPulse" },
@@ -311,7 +348,10 @@ export const FALLBACK_INDUSTRIES: Industry[] = [
   { id: 6, name: "Manufacturing", slug: "manufacturing", tagline: "ERP integration, computer-vision quality inspection, and supply-chain visibility.", description: "Industrial digitization, automation, and predictive maintenance.", tailored_messaging: "<p>Bridging shop-floor operations with real-time ERP dashboards and AI quality control.</p>", challenges: ["Manual QC reporting", "Disconnected vendor schedules", "Zero real-time plant visibility"], relevant_services: FALLBACK_DIVISIONS[1].services.slice(2, 5), icon_name: "Factory" },
   { id: 7, name: "Real Estate", slug: "real-estate", tagline: "Property discovery portals, CRM lead automation, and virtual tour experiences.", description: "Lead-generating web portals and WhatsApp buyer nurturing.", tailored_messaging: "<p>Capture, qualify, and route property buyer leads instantaneously across web and WhatsApp.</p>", challenges: ["Slow lead follow-up", "Outdated listing portals", "Manual site-visit scheduling"], relevant_services: FALLBACK_DIVISIONS[1].services.slice(0, 2), icon_name: "Building2" },
   { id: 8, name: "Logistics", slug: "logistics", tagline: "Fleet tracking dashboards, route optimization, and automated dispatch workflows.", description: "Real-time dispatch, mobile driver apps, and automated billing.", tailored_messaging: "<p>End-to-end shipment visibility and automated customer notifications.</p>", challenges: ["Delayed POD reconciliation", "Manual dispatch sheets", "Limited shipment tracking"], relevant_services: FALLBACK_DIVISIONS[0].services.slice(1, 4), icon_name: "Truck" },
-];
+] as Industry[]).map((ind) => ({
+  ...ind,
+  ...(INDUSTRY_ENRICHMENTS[ind.slug] || {}),
+}));
 
 export const FALLBACK_PROJECTS: Project[] = [
   {
@@ -359,6 +399,9 @@ export const FALLBACK_CASE_STUDIES: CaseStudy[] = [
     id: 1,
     title: "Digital Transformation & Direct Booking Presence for MSlotus Resorts & Inn",
     slug: "mslotus-resorts-inn",
+    meta_title: "Resort Booking Website Case Study: MSlotus | MAK Consultancy",
+    meta_description:
+      "See how MAK Consultancy Services built a responsive 25-room resort booking and direct guest enquiry website for MSlotus Resorts & Inn in Kolli Hills.",
     client_name: "MSlotus Resorts & Inn",
     client_website: "https://mslotusresorts.com/",
     industry_name: "Hospitality & Resorts",
@@ -393,6 +436,9 @@ export const FALLBACK_CASE_STUDIES: CaseStudy[] = [
     id: 2,
     title: "Modern Digital Dining & Guest Engagement Experience for Pepper Cloude Restaurant",
     slug: "pepper-cloude-restaurant",
+    meta_title: "Restaurant Web Case Study: Pepper Cloude | MAK Consultancy",
+    meta_description:
+      "Discover how MAK Consultancy Services built a mobile-first multi-cuisine dining showcase and group booking enquiry platform for Pepper Cloude.",
     client_name: "Pepper Cloude Restaurant",
     client_website: "https://mslotusresorts.com/",
     industry_name: "Food & Beverage",

@@ -114,6 +114,7 @@ export interface Industry {
   relevant_services: ServiceBrief[];
   icon_name: string;
   hero_image_url?: string;
+  faqs?: FAQItem[];
   meta_title?: string;
   meta_description?: string;
 }

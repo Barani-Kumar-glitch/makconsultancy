@@ -35,8 +35,8 @@ export function ProductsHubPage() {
   return (
     <>
       <SeoHead
-        title="SaaS & Proprietary Software Products | MAK Consultancy Services"
-        description="Explore proprietary and white-label software products engineered by MAK Consultancy Services: MAK PulseOps ERP, MAK AssistAI Omnichannel, and MAK StayFlow Hospitality Suite."
+        title="SaaS ERP, AI Chatbot & Hotel Software | MAK Consultancy"
+        description="Discover MAK PulseOps ERP, MAK AssistAI WhatsApp chatbots, and MAK StayFlow direct hotel booking software built in Chennai. Schedule a live demo."
         path="/products"
         keywords={[
           "MAK PulseOps ERP",

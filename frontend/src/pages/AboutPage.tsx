@@ -15,8 +15,8 @@ export function AboutPage() {
   return (
     <>
       <SeoHead
-        title="About Us | MAK Consultancy Services"
-        description="Learn about MAK Consultancy Services, our mission, vision, core values, and leadership under Founder & Managing Director ArunKumar Manimaran."
+        title="About MAK Consultancy Services | ArunKumar Manimaran"
+        description="Learn how MAK Consultancy Services in Chennai, led by ArunKumar Manimaran (B.Tech., MS USA), builds custom software, AI automation & SaaS platforms."
         path="/about"
         keywords={[
           "about MAK Consultancy Services",

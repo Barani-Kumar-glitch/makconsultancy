@@ -5,7 +5,7 @@ import { SeoHead } from "../components/seo/SeoHead";
 import { Breadcrumbs } from "../components/layout/Breadcrumbs";
 import { FALLBACK_CASE_STUDIES, FALLBACK_INDUSTRIES } from "../data/fallbackData";
 import { getCaseStudies, getIndustryBySlug } from "../lib/api";
-import { buildBreadcrumbJsonLd } from "../lib/seo";
+import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "../lib/seo";
 import type { CaseStudy, Industry } from "../types";
 
 export function IndustryDetailPage() {
@@ -33,18 +33,23 @@ export function IndustryDetailPage() {
 
   const relatedCases = caseStudies.filter((c) => c.industry_slug === industry.slug);
   const path = `/industries/${industry.slug}`;
+  const faqSchema = buildFaqJsonLd(industry.faqs || []);
 
   return (
     <>
       <SeoHead
-        title={industry.meta_title || `${industry.name} Technology Solutions | MAK`}
+        title={industry.meta_title || `${industry.name} IT Solutions | MAK Consultancy`}
         description={industry.meta_description || industry.tagline}
         path={path}
-        jsonLd={buildBreadcrumbJsonLd([
-          { name: "Home", path: "/" },
-          { name: "Industries", path: "/industries" },
-          { name: industry.name, path },
-        ])}
+        keywords={[industry.name, `${industry.name} software India`, `${industry.name} automation Chennai`]}
+        jsonLd={[
+          buildBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Industries", path: "/industries" },
+            { name: industry.name, path },
+          ]),
+          ...(faqSchema ? [faqSchema] : []),
+        ]}
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
         <Breadcrumbs items={[{ label: "Industries", to: "/industries" }, { label: industry.name }]} />
@@ -83,9 +88,23 @@ export function IndustryDetailPage() {
                   <h3 className="font-display text-xl font-bold">{cs.client_name}</h3>
                   <p className="text-sm text-slate-700 dark:text-slate-300 mt-2">{cs.title}</p>
                   <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#B8860B]">
-                    Read Case Study <ArrowRight className="h-3.5 w-3.5" />
+                    Read {cs.client_name} Case Study <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {industry.faqs && industry.faqs.length > 0 && (
+          <section className="mt-14 max-w-3xl">
+            <h2 className="font-display text-2xl font-bold mb-5">{industry.name} Technology FAQs</h2>
+            <div className="space-y-4">
+              {industry.faqs.map((faq) => (
+                <article key={faq.question} className="rounded-xl border border-slate-200 dark:border-slate-800 p-5 bg-white dark:bg-slate-900">
+                  <h3 className="font-semibold text-[#111827] dark:text-white">{faq.question}</h3>
+                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{faq.answer}</p>
+                </article>
               ))}
             </div>
           </section>

@@ -95,7 +95,11 @@ async function main() {
 
   for (const route of ROUTES) {
     const { html, head } = render(route);
-    const outHtml = template
+    let outHtml = template;
+    if (head && head.trim()) {
+      outHtml = outHtml.replace(/<!--fallback-head-start-->[\s\S]*?<!--fallback-head-end-->\s*/g, "");
+    }
+    outHtml = outHtml
       .replace("<!--app-head-->", head)
       .replace("<!--app-html-->", html);
 

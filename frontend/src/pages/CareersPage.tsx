@@ -30,8 +30,8 @@ export function CareersPage() {
   return (
     <>
       <SeoHead
-        title="Careers at MAK Consultancy Services | Join Our Engineering & Growth Team"
-        description="MAK Consultancy Services (www.makconsultancyservices.com) is actively expanding across all IT services and SaaS products. Explore open roles or submit an open application."
+        title="Software, AI & DevOps Careers Chennai | MAK Consultancy"
+        description="Join MAK Consultancy Services in Chennai or remote across Full-Stack Django/React, AI/ML, UI/UX Design, Cloud/DevOps & QA roles. Apply online today."
         path="/careers"
         keywords={CAREER_CANDIDATE_KEYWORDS}
         jsonLd={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Careers", path: "/careers" }])}

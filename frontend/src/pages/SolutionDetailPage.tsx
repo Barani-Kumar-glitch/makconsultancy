@@ -34,9 +34,10 @@ export function SolutionDetailPage() {
   return (
     <>
       <SeoHead
-        title={solution.meta_title || `${solution.name} | MAK Solutions`}
+        title={solution.meta_title || `${solution.name} | MAK Consultancy Services`}
         description={solution.meta_description || solution.summary}
         path={path}
+        keywords={[solution.name, ...solution.related_services.map((s) => s.name), "IT solutions Chennai"]}
         jsonLd={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Solutions", path: "/solutions" },

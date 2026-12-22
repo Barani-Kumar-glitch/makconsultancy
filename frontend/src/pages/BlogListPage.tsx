@@ -34,8 +34,8 @@ export function BlogListPage() {
   return (
     <>
       <SeoHead
-        title="Engineering & Technology Blog | MAK Consultancy Services"
-        description="Insights on cloud-native architecture, AI automation, Django enterprise engineering, SME digital transformation, and SaaS MVPs from www.makconsultancyservices.com."
+        title="Engineering, AI & Cloud Insights Blog | MAK Consultancy"
+        description="Read practical playbooks on cloud-native architecture, AI workflow automation, Django enterprise engineering, SME digital transformation & SaaS MVPs."
         path="/blog"
         keywords={[
           "MAK Consultancy Services blog",

@@ -49,8 +49,8 @@ export function PartnershipsPage() {
   return (
     <>
       <SeoHead
-        title="Partnerships | MAK Consultancy Services"
-        description="Partner with MAK Consultancy Services (www.makconsultancyservices.com) across Technology, Reseller/Referral, Client Alliance, and Academic models."
+        title="IT & White-Label SaaS Partnerships | MAK Consultancy"
+        description="Partner with MAK Consultancy Services across Technology, B2B Reseller/Referral, NDA White-Label Client Alliance & Academic programs in Tamil Nadu."
         path="/partnerships"
         keywords={PARTNER_ALLIANCE_KEYWORDS}
         jsonLd={buildBreadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Partnerships", path: "/partnerships" }])}

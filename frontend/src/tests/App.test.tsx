@@ -1,8 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { AppRoutes } from "../App";
+import { FALLBACK_SERVICES } from "../data/fallbackData";
 import { CORE_SITE_KEYWORDS, HOME_PAGE_KEYWORDS, buildPageKeywords } from "../data/seoKeywords";
 
 function renderRoute(path: string) {
@@ -126,5 +127,54 @@ describe("MAK Consultancy Services Frontend Routes", () => {
     const samplePage = buildPageKeywords(["custom page intent keyword"]);
     expect(samplePage.length).toBeGreaterThanOrEqual(100);
     expect(samplePage[0]).toBe("custom page intent keyword");
+  });
+
+  it("enriches all 25 service pages with unique titles, descriptions, overviews, and 3+ FAQs", () => {
+    expect(FALLBACK_SERVICES.length).toBe(25);
+    const titles = new Set(FALLBACK_SERVICES.map((s) => s.meta_title));
+    const overviews = new Set(FALLBACK_SERVICES.map((s) => s.overview));
+    expect(titles.size).toBe(25);
+    expect(overviews.size).toBe(25);
+    for (const svc of FALLBACK_SERVICES) {
+      expect(svc.faqs.length).toBeGreaterThanOrEqual(3);
+      expect((svc.meta_description || "").length).toBeGreaterThanOrEqual(120);
+    }
+  });
+
+  it("submits Contact Page enquiry form to makconsultancyservice@gmail.com", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = String(input);
+      if (url.includes("/api/contact")) {
+        return new Response(JSON.stringify({ ok: true, delivered: false }), { status: 200 });
+      }
+      if (url.includes("https://formsubmit.co/ajax/makconsultancyservice@gmail.com")) {
+        return new Response(JSON.stringify({ success: "true" }), { status: 200 });
+      }
+      return new Response("{}", { status: 404 });
+    });
+
+    try {
+      renderRoute("/contact");
+      fireEvent.change(screen.getByPlaceholderText(/Full Name \*/i), {
+        target: { value: "Test Client" },
+      });
+      fireEvent.change(screen.getByPlaceholderText(/Work Email \*/i), {
+        target: { value: "client@example.com" },
+      });
+      fireEvent.change(screen.getByPlaceholderText(/Tell us about your project goals/i), {
+        target: { value: "Need a custom booking web app." },
+      });
+
+      fireEvent.click(screen.getByRole("button", { name: /Submit Enquiry/i }));
+
+      expect(await screen.findByText(/Enquiry Sent/i)).toBeInTheDocument();
+      expect(screen.getByText(/makconsultancyservice@gmail\.com/i, { selector: "strong" })).toBeInTheDocument();
+      expect(fetchSpy).toHaveBeenCalledWith(
+        "https://formsubmit.co/ajax/makconsultancyservice@gmail.com",
+        expect.objectContaining({ method: "POST" })
+      );
+    } finally {
+      fetchSpy.mockRestore();
+    }
   });
 });

@@ -18,8 +18,8 @@ export function SolutionsPage() {
   return (
     <>
       <SeoHead
-        title="Business Solutions | MAK Consultancy Services"
-        description="Outcome-driven IT solutions for automating operations, scaling platforms, securing infrastructure, and launching digital products."
+        title="Enterprise AI, Cloud & SaaS Solutions | MAK Consultancy"
+        description="Outcome-driven IT solutions in Chennai to automate workflows with AI, scale cloud platforms, harden Zero-Trust security & launch MVPs rapidly."
         path="/solutions"
         keywords={[
           "automate business operations AI",

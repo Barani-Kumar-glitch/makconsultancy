@@ -123,8 +123,8 @@ export function HomePage() {
   return (
     <>
       <SeoHead
-        title="MAK Consultancy Services | End-to-End IT, AI & SaaS Solutions"
-        description="MAK Consultancy Services (www.makconsultancyservices.com) is an end-to-end corporate IT partner delivering custom software, AI automation, SaaS platforms, cloud DevOps, and digital transformation."
+        title="Custom Software & AI Automation in Chennai | MAK Consultancy"
+        description="End-to-end custom software, WhatsApp AI chatbots, SaaS platforms & cloud DevOps in Chennai by MAK Consultancy Services. Book a consultation today."
         path="/"
         keywords={HOME_PAGE_KEYWORDS}
         jsonLd={[
@@ -156,7 +156,7 @@ export function HomePage() {
                 <Sparkles className="h-3.5 w-3.5 shrink-0" /> End-to-End Enterprise Technology Partner
               </span>
               <h1 className="mt-5 sm:mt-6 font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#111827] dark:text-white leading-[1.08]">
-                Engineering <span className="text-gold-metallic">Scalable Software</span>, AI Automation &amp; Cloud Platforms
+                Custom Software, <span className="text-gold-metallic">AI Automation</span> &amp; Cloud Platforms in Chennai
               </h1>
               <p className="mt-4 sm:mt-6 text-base sm:text-lg lg:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
                 MAK Consultancy Services empowers ambitious businesses beyond basic websites—uniting
@@ -184,6 +184,9 @@ export function HomePage() {
                 <img
                   src={makLogoImg}
                   alt="MAK Consultancy Services"
+                  width={857}
+                  height={106}
+                  decoding="async"
                   className="mx-auto h-10 sm:h-12 w-auto max-w-full object-contain"
                 />
                 <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-[#B8860B]">
@@ -261,28 +264,62 @@ export function HomePage() {
               const Icon = divisionIconMap[div.icon_name] || Code2;
               return (
                 <Reveal key={div.slug} delay={idx * 0.06}>
-                  <Link
-                    to={`/services/${div.slug}`}
-                    className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#D4A017] hover:shadow-premium"
-                  >
+                  <article className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#D4A017] hover:shadow-premium">
                     <div>
                       <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gold-subtle text-[#B8860B] dark:text-[#F5C542]">
                         <Icon className="h-6 w-6" />
                       </div>
                       <h3 className="mt-5 font-display text-xl font-bold text-[#111827] dark:text-white group-hover:text-[#B8860B] transition-colors">
-                        {div.name}
+                        <Link to={`/services/${div.slug}`}>{div.name}</Link>
                       </h3>
                       <p className="mt-2.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                         {div.short_description}
                       </p>
+                      <ul className="mt-4 flex flex-wrap gap-1.5">
+                        {div.services.slice(0, 3).map((svc) => (
+                          <li key={svc.slug}>
+                            <Link
+                              to={`/services/${div.slug}/${svc.slug}`}
+                              className="inline-block rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:text-slate-300 hover:border-[#D4A017] hover:text-[#B8860B] dark:hover:text-[#F5C542] transition-colors"
+                            >
+                              {svc.name}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#B8860B] dark:text-[#F5C542]">
-                      Explore Division <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </span>
-                  </Link>
+                    <Link
+                      to={`/services/${div.slug}`}
+                      className="mt-6 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#B8860B] dark:text-[#F5C542]"
+                    >
+                      Explore {div.name} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </Link>
+                  </article>
                 </Reveal>
               );
             })}
+          </div>
+
+          <div className="mt-10 rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#F9FAFB] dark:bg-slate-900/60 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <strong className="text-[#111827] dark:text-white">Popular Solutions:</strong>{" "}
+              <Link to="/products/mak-stayflow" className="underline text-[#B8860B] dark:text-[#F5C542] hover:opacity-80">
+                custom hotel booking software
+              </Link>
+              ,{" "}
+              <Link to="/services/ai-automation/ai-chatbots" className="underline text-[#B8860B] dark:text-[#F5C542] hover:opacity-80">
+                WhatsApp &amp; web AI chatbot development
+              </Link>
+              ,{" "}
+              <Link to="/products/mak-pulseops-erp" className="underline text-[#B8860B] dark:text-[#F5C542] hover:opacity-80">
+                multi-branch ERP &amp; GST billing
+              </Link>
+              , and{" "}
+              <Link to="/case-studies/mslotus-resorts-inn" className="underline text-[#B8860B] dark:text-[#F5C542] hover:opacity-80">
+                MSlotus resort booking case study
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </section>
@@ -418,7 +455,7 @@ export function HomePage() {
                   to={`/case-studies/${cs.slug}`}
                   className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-[#111827] dark:text-[#F5C542] hover:text-[#B8860B]"
                 >
-                  Read Full Case Study <ArrowRight className="h-4 w-4" />
+                  Read {cs.client_name} Case Study <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             ))}

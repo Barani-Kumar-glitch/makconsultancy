@@ -152,20 +152,95 @@ export async function submitJsonLead(endpoint: string, payload: Record<string, u
   if (payload.website_hp) {
     throw new Error("Spam submission detected.");
   }
-  const cleanPayload = { ...payload };
-  delete cleanPayload.website_hp;
+  const cleanPayload: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(payload)) {
+    if (k !== "website_hp" && v !== undefined && v !== null && String(v).trim() !== "") {
+      cleanPayload[k] = v;
+    }
+  }
 
   saveStaticSubmission(endpoint, cleanPayload);
+  const subjectLabel = endpoint.replace(/\//g, "") || "contact";
+  const delivered = await deliverLeadEmail(subjectLabel, cleanPayload);
 
-  const externalEndpoint = import.meta.env.VITE_FORM_ENDPOINT;
-  if (externalEndpoint) {
-    await fetch(externalEndpoint, {
+  return {
+    ok: true,
+    delivered,
+    recipient: DEFAULT_SITE_SETTINGS.email,
+    ...buildStaticLeadLinks(subjectLabel, cleanPayload),
+  };
+}
+
+async function deliverLeadEmail(
+  subjectLabel: string,
+  cleanPayload: Record<string, unknown>,
+  rawFormData?: FormData
+): Promise<boolean> {
+  // 1. Try server-side /api/contact endpoint (Resend / Web3Forms)
+  try {
+    const apiRes = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ source: endpoint, ...cleanPayload }),
+      body: JSON.stringify({ source: subjectLabel, ...cleanPayload }),
     });
+    if (apiRes.ok) {
+      const apiData = (await apiRes.json()) as { delivered?: boolean };
+      if (apiData.delivered) return true;
+    }
+  } catch {
+    // Continue to external/FormSubmit fallbacks
   }
-  return { ok: true, ...buildStaticLeadLinks(endpoint.replace(/\//g, ""), cleanPayload) };
+
+  // 2. Try optional VITE_FORM_ENDPOINT webhook
+  const externalEndpoint = import.meta.env.VITE_FORM_ENDPOINT;
+  if (externalEndpoint) {
+    try {
+      const extRes = await fetch(
+        externalEndpoint,
+        rawFormData
+          ? { method: "POST", body: rawFormData, headers: { Accept: "application/json" } }
+          : {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify({ source: subjectLabel, ...cleanPayload }),
+            }
+      );
+      if (extRes.ok) return true;
+    } catch {
+      // Continue to FormSubmit fallback
+    }
+  }
+
+  // 3. Deliver directly to makconsultancyservice@gmail.com via FormSubmit AJAX
+  try {
+    const senderEmail = typeof cleanPayload.email === "string" ? cleanPayload.email : undefined;
+    const senderName = typeof cleanPayload.full_name === "string" ? cleanPayload.full_name : "Website Visitor";
+    const fsRes = await fetch(`https://formsubmit.co/ajax/${DEFAULT_SITE_SETTINGS.email}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        _subject: `[MAK Website] ${subjectLabel} from ${senderName}`,
+        _template: "table",
+        _captcha: "false",
+        ...(senderEmail ? { _replyto: senderEmail } : {}),
+        form_type: subjectLabel,
+        ...cleanPayload,
+      }),
+    });
+    if (fsRes.ok) {
+      const fsData = (await fsRes.json()) as { success?: string | boolean };
+      if (fsData.success === true || fsData.success === "true") {
+        return true;
+      }
+    }
+  } catch {
+    // Fall back to mailto/WhatsApp links returned to UI
+  }
+
+  return false;
 }
 
 export async function submitMultipartLead(endpoint: string, formData: FormData) {
@@ -180,20 +255,19 @@ export async function submitMultipartLead(endpoint: string, formData: FormData) 
         throw new Error("Attached file exceeds the 5MB limit.");
       }
       if (value.name) summaryObj[key] = value.name;
-    } else {
+    } else if (String(value).trim() !== "") {
       summaryObj[key] = value;
     }
   }
 
   saveStaticSubmission(endpoint, summaryObj);
+  const subjectLabel = endpoint.replace(/\//g, "") || "enquiry";
+  const delivered = await deliverLeadEmail(subjectLabel, summaryObj, formData);
 
-  const externalEndpoint = import.meta.env.VITE_FORM_ENDPOINT;
-  if (externalEndpoint) {
-    await fetch(externalEndpoint, {
-      method: "POST",
-      body: formData,
-      headers: { Accept: "application/json" },
-    });
-  }
-  return { ok: true, ...buildStaticLeadLinks(endpoint.replace(/\//g, ""), summaryObj) };
+  return {
+    ok: true,
+    delivered,
+    recipient: DEFAULT_SITE_SETTINGS.email,
+    ...buildStaticLeadLinks(subjectLabel, summaryObj),
+  };
 }

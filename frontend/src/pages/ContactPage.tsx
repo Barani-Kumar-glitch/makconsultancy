@@ -25,8 +25,8 @@ export function ContactPage() {
   return (
     <>
       <SeoHead
-        title="Contact Us & Book a Consultation | MAK Consultancy Services"
-        description="Contact ArunKumar Manimaran (+91 9176371996) at MAK Consultancy Services. Submit project enquiries, quotation requests, product demos, or book a 30/60-minute consultation."
+        title="Contact & Book Consultation Chennai | MAK Consultancy"
+        description="Contact ArunKumar Manimaran (+91 9176371996) in Chennai at Buildiyo. Request software quotes, live SaaS demos, or book a 30/60-minute consultation."
         path="/contact"
         keywords={[
           "contact MAK Consultancy Services",

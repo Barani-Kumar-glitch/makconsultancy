@@ -17,6 +17,9 @@ export function MakLogo({ compact = false, darkText = true }: MakLogoProps) {
         <img
           src={makLogoImg}
           alt="MAK"
+          width={857}
+          height={106}
+          decoding="async"
           className="block h-3.5 sm:h-4 lg:h-3.5 xl:h-5 w-auto max-w-none shrink-0 object-contain select-none"
         />
       </span>

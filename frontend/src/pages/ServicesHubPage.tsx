@@ -18,8 +18,8 @@ export function ServicesHubPage() {
   return (
     <>
       <SeoHead
-        title="IT Services Across 5 Business Divisions | MAK Consultancy Services"
-        description="Explore all five MAK Consultancy Services divisions: Software Development, AI & Automation, SaaS Products, Cloud & Managed IT, and IT Consulting."
+        title="Software, AI & Cloud Services Chennai | MAK Consultancy"
+        description="Explore 25 IT services across Software Development, AI Automation, SaaS Engineering, Cloud DevOps & IT Consulting in Chennai. Request a custom quote."
         path="/services"
         keywords={[
           "IT services Chennai",
@@ -35,7 +35,7 @@ export function ServicesHubPage() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
         <Breadcrumbs items={[{ label: "Services" }]} />
         <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-[#111827] dark:text-white">
-          Our Five Technology Divisions
+          Software, AI &amp; Cloud Services in Chennai
         </h1>
         <p className="mt-4 max-w-3xl text-lg text-slate-600 dark:text-slate-300">
           Every division operates with specialized architects, modern tech stacks, and dedicated landing pages for each service capability.
